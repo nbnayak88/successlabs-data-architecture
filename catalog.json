@@ -1,0 +1,457 @@
+[
+  {
+    "domain": "Agentic HCM",
+    "items": [
+      {
+        "id": "HR01",
+        "name": "Architecting Autonomous Workforce Foundations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR01-AWF1-Architecting-Autonomous-Workforce-Foundations"
+      },
+      {
+        "id": "HR02",
+        "name": "Architecting Autonomous Talent Acquisition",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR02-ATA2-Architecting-Autonomous-Talent-Acquisition"
+      },
+      {
+        "id": "HR03",
+        "name": "Architecting High Performance Organizations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR03-APH3-Architecting-High-Performance-Organizations"
+      },
+      {
+        "id": "HR04",
+        "name": "Architecting Growth Leadership",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR04-AGL4-Architecting-Growth-Leadership"
+      },
+      {
+        "id": "HR05",
+        "name": "Architecting Rewards Performance Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR05-ARP5-Architecting-Rewards-Performance-Excellence"
+      },
+      {
+        "id": "HR06",
+        "name": "Architecting Continuous Learning Mobility",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR06-ALM6-Architecting-Continuous-Learning-Mobility"
+      },
+      {
+        "id": "HR07",
+        "name": "Architecting Autonomous Payroll Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR07-APE7-Architecting-Autonomous-Payroll-Enterprises"
+      },
+      {
+        "id": "HR08",
+        "name": "Architecting Workforce Time Operations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR08-AWT8-Architecting-Workforce-Time-Operations"
+      },
+      {
+        "id": "HR09",
+        "name": "Architecting Workforce Intelligence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR09-AWI9-Architecting-Workforce-Intelligence"
+      },
+      {
+        "id": "HR10",
+        "name": "Architecting Digital Employee Experience",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR10-ADX0-Architecting-Digital-Employee-Experience"
+      },
+      {
+        "id": "HR11",
+        "name": "Architecting AI Powered HR Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR11-AAI1-Architecting-AI-Powered-HR-Enterprises"
+      },
+      {
+        "id": "HR12",
+        "name": "Architecting Connected HR Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/01-HR-Human-Capital-Capability-Academy-Workforce-Monday/HR12-AIG2-Architecting-Connected-HR-Enterprises"
+      }
+    ]
+  },
+  {
+    "domain": "Agentic CX",
+    "items": [
+      {
+        "id": "CRM01",
+        "name": "Architecting Connected Customer Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM01-ACM1-Architecting-Connected-Customer-Enterprises"
+      },
+      {
+        "id": "CRM02",
+        "name": "Architecting Autonomous Customer Engagement",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM02-AMK2-Architecting-Autonomous-Customer-Engagement"
+      },
+      {
+        "id": "CRM03",
+        "name": "Architecting Intelligent Revenue Organizations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM03-ASL3-Architecting-Intelligent-Revenue-Organizations"
+      },
+      {
+        "id": "CRM04",
+        "name": "Architecting Digital Commerce Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM04-ACO4-Architecting-Digital-Commerce-Enterprises"
+      },
+      {
+        "id": "CRM05",
+        "name": "Architecting Autonomous Customer Service",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM05-ACS5-Architecting-Autonomous-Customer-Service"
+      },
+      {
+        "id": "CRM06",
+        "name": "Architecting Exceptional Customer Experiences",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM06-ACX6-Architecting-Exceptional-Customer-Experiences"
+      },
+      {
+        "id": "CRM07",
+        "name": "Architecting Recurring Revenue Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM07-APR7-Architecting-Recurring-Revenue-Enterprises"
+      },
+      {
+        "id": "CRM08",
+        "name": "Architecting Autonomous Customer Operations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM08-AOF8-Architecting-Autonomous-Customer-Operations"
+      },
+      {
+        "id": "CRM09",
+        "name": "Architecting Customer Intelligence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM09-ADI9-Architecting-Customer-Intelligence"
+      },
+      {
+        "id": "CRM10",
+        "name": "Architecting Digital Customer Experiences",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM10-AEX0-Architecting-Digital-Customer-Experiences"
+      },
+      {
+        "id": "CRM11",
+        "name": "Architecting AI Powered Customer Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM11-AAI1-Architecting-AI-Powered-Customer-Enterprises"
+      },
+      {
+        "id": "CRM12",
+        "name": "Architecting Connected Customer Ecosystems",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/02-CRM-Customer-Experience-Capability-Academy-Revenue-Tuesday/CRM12-AIG2-Architecting-Connected-Customer-Ecosystems"
+      }
+    ]
+  },
+  {
+    "domain": "Agentic Finance",
+    "items": [
+      {
+        "id": "FI01",
+        "name": "Architecting Autonomous Financial Close",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI01-AFR1-Architecting-Autonomous-Financial-Close"
+      },
+      {
+        "id": "FI02",
+        "name": "Architecting Autonomous Payables",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI02-APT2-Architecting-Autonomous-Payables"
+      },
+      {
+        "id": "FI03",
+        "name": "Architecting Intelligent Revenue Operations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI03-AOT3-Architecting-Intelligent-Revenue-Operations"
+      },
+      {
+        "id": "FI04",
+        "name": "Architecting Digital Tax Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI04-ATX4-Architecting-Digital-Tax-Enterprises"
+      },
+      {
+        "id": "FI05",
+        "name": "Architecting Autonomous Treasury Operations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI05-ATR5-Architecting-Autonomous-Treasury-Operations"
+      },
+      {
+        "id": "FI06",
+        "name": "Architecting Enterprise Financial Planning",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI06-AFP6-Architecting-Enterprise-Financial-Planning"
+      },
+      {
+        "id": "FI07",
+        "name": "Architecting Cost Profitability Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI07-ACC7-Architecting-Cost-Profitability-Excellence"
+      },
+      {
+        "id": "FI08",
+        "name": "Architecting Enterprise Asset Accounting",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI08-AFA8-Architecting-Enterprise-Asset-Accounting"
+      },
+      {
+        "id": "FI09",
+        "name": "Architecting Financial Governance Risk",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI09-AGR9-Architecting-Financial-Governance-Risk"
+      },
+      {
+        "id": "FI10",
+        "name": "Architecting Financial Intelligence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI10-AFI0-Architecting-Financial-Intelligence"
+      },
+      {
+        "id": "FI11",
+        "name": "Architecting AI Powered Finance Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI11-AAI1-Architecting-AI-Powered-Finance-Enterprises"
+      },
+      {
+        "id": "FI12",
+        "name": "Architecting Connected Financial Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/03-FI-Finance-Capability-Academy-Finance-Wednesday/FI12-AIG2-Architecting-Connected-Financial-Enterprises"
+      }
+    ]
+  },
+  {
+    "domain": "Agentic Procurement",
+    "items": [
+      {
+        "id": "PROC01",
+        "name": "Architecting Autonomous Procurement Strategy",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC01-APR1-Architecting-Autonomous-Procurement-Strategy"
+      },
+      {
+        "id": "PROC02",
+        "name": "Architecting Intelligent Supplier Sourcing",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC02-ASR2-Architecting-Intelligent-Supplier-Sourcing"
+      },
+      {
+        "id": "PROC03",
+        "name": "Architecting Contract Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC03-ASN3-Architecting-Contract-Excellence"
+      },
+      {
+        "id": "PROC04",
+        "name": "Architecting Supplier Relationship Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC04-ASU4-Architecting-Supplier-Relationship-Excellence"
+      },
+      {
+        "id": "PROC05",
+        "name": "Architecting Autonomous Procure to Pay",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC05-APO5-Architecting-Autonomous-Procure-to-Pay"
+      },
+      {
+        "id": "PROC06",
+        "name": "Architecting Resilient Supply Operations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC06-ARI6-Architecting-Resilient-Supply-Operations"
+      },
+      {
+        "id": "PROC07",
+        "name": "Architecting Supplier Quality Performance Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC07-AQC7-Architecting-Supplier-Quality-Performance-Excellence"
+      },
+      {
+        "id": "PROC08",
+        "name": "Architecting Spend Optimization Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC08-ASP8-Architecting-Spend-Optimization-Excellence"
+      },
+      {
+        "id": "PROC09",
+        "name": "Architecting Risk Sustainable Procurement",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC09-ARG9-Architecting-Risk-Sustainable-Procurement"
+      },
+      {
+        "id": "PROC10",
+        "name": "Architecting Procurement Intelligence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC10-AAN0-Architecting-Procurement-Intelligence"
+      },
+      {
+        "id": "PROC11",
+        "name": "Architecting AI Powered Procurement Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC11-AAI1-Architecting-AI-Powered-Procurement-Enterprises"
+      },
+      {
+        "id": "PROC12",
+        "name": "Architecting Connected Procurement Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/04-PROC-Procurement-Capability-Academy-Procurement-Thursday/PROC12-AIG2-Architecting-Connected-Procurement-Enterprises"
+      }
+    ]
+  },
+  {
+    "domain": "Agentic SCM",
+    "items": [
+      {
+        "id": "SCM01",
+        "name": "Architecting Autonomous Supply Chain Strategy",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM01-ASC1-Architecting-Autonomous-Supply-Chain-Strategy"
+      },
+      {
+        "id": "SCM02",
+        "name": "Architecting Intelligent Demand Planning",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM02-APS2-Architecting-Intelligent-Demand-Planning"
+      },
+      {
+        "id": "SCM03",
+        "name": "Architecting Integrated Supply Planning",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM03-APN3-Architecting-Integrated-Supply-Planning"
+      },
+      {
+        "id": "SCM04",
+        "name": "Architecting Smart Manufacturing",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM04-AMP4-Architecting-Smart-Manufacturing"
+      },
+      {
+        "id": "SCM05",
+        "name": "Architecting Autonomous Logistics Transportation",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM05-ADL5-Architecting-Autonomous-Logistics-Transportation"
+      },
+      {
+        "id": "SCM06",
+        "name": "Architecting Resilient Inventory Management",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM06-AIN6-Architecting-Resilient-Inventory-Management"
+      },
+      {
+        "id": "SCM07",
+        "name": "Architecting Quality Compliance Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM07-AQC7-Architecting-Quality-Compliance-Excellence"
+      },
+      {
+        "id": "SCM08",
+        "name": "Architecting Supplier Collaboration Excellence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM08-ACM8-Architecting-Supplier-Collaboration-Excellence"
+      },
+      {
+        "id": "SCM09",
+        "name": "Architecting Sustainable Supply Chains",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM09-ASD9-Architecting-Sustainable-Supply-Chains"
+      },
+      {
+        "id": "SCM10",
+        "name": "Architecting Supply Chain Intelligence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM10-AAN0-Architecting-Supply-Chain-Intelligence"
+      },
+      {
+        "id": "SCM11",
+        "name": "Architecting AI Powered Supply Chain Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM11-AAI1-Architecting-AI-Powered-Supply-Chain-Enterprises"
+      },
+      {
+        "id": "SCM12",
+        "name": "Architecting Connected Supply Chain Ecosystems",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/05-SCM-Supply-Chain-Management-Capability-Academy-Supply-Chain-Friday/SCM12-AIG2-Architecting-Connected-Supply-Chain-Ecosystems"
+      }
+    ]
+  },
+  {
+    "domain": "Agentic BTM",
+    "items": [
+      {
+        "id": "BTM01",
+        "name": "Architecting Autonomous Enterprise Strategy",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM01-ABT1-Architecting-Autonomous-Enterprise-Strategy"
+      },
+      {
+        "id": "BTM02",
+        "name": "Architecting Future Ready Enterprise Architecture",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM02-ARP2-Architecting-Future-Ready-Enterprise-Architecture"
+      },
+      {
+        "id": "BTM03",
+        "name": "Architecting Process Driven High Performance Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM03-APM3-Architecting-Process-Driven-High-Performance-Enterprises"
+      },
+      {
+        "id": "BTM04",
+        "name": "Architecting Change Ready Adaptive Organizations",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM04-ACH4-Architecting-Change-Ready-Adaptive-Organizations"
+      },
+      {
+        "id": "BTM05",
+        "name": "Architecting Value Driven Transformation",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM05-AVP5-Architecting-Value-Driven-Transformation"
+      },
+      {
+        "id": "BTM06",
+        "name": "Architecting Data Driven Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM06-ATD6-Architecting-Data-Driven-Enterprises"
+      },
+      {
+        "id": "BTM07",
+        "name": "Architecting Digital Cloud Enabled Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM07-ATE7-Architecting-Digital-Cloud-Enabled-Enterprises"
+      },
+      {
+        "id": "BTM08",
+        "name": "Architecting Connected Enterprise Ecosystems",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM08-AIO8-Architecting-Connected-Enterprise-Ecosystems"
+      },
+      {
+        "id": "BTM09",
+        "name": "Architecting Trust Risk Resilient Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM09-ARG9-Architecting-Trust-Risk-Resilient-Enterprises"
+      },
+      {
+        "id": "BTM10",
+        "name": "Architecting Transformation Intelligence",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM10-AAN0-Architecting-Transformation-Intelligence"
+      },
+      {
+        "id": "BTM11",
+        "name": "Architecting AI Powered Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM11-AAI1-Architecting-AI-Powered-Enterprises"
+      },
+      {
+        "id": "BTM12",
+        "name": "Architecting Sustainable Future Ready Enterprises",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/06-BTM-Business-Transformation-Capability-Academy-Transformation-Saturday/BTM12-AEC2-Architecting-Sustainable-Future-Ready-Enterprises"
+      }
+    ]
+  },
+  {
+    "domain": "Agentic Leadership",
+    "items": [
+      {
+        "id": "LIT01",
+        "name": "Architecting My Purpose Identity",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT01-IDT1-Architecting-My-Purpose-Identity"
+      },
+      {
+        "id": "LIT02",
+        "name": "Architecting a Growth Mindset Life",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT02-IDT2-Architecting-a-Growth-Mindset-Life"
+      },
+      {
+        "id": "LIT03",
+        "name": "Architecting Emotional Freedom",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT03-IDT3-Architecting-Emotional-Freedom"
+      },
+      {
+        "id": "LIT04",
+        "name": "Architecting Authentic Leadership",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT04-IDT4-Architecting-Authentic-Leadership"
+      },
+      {
+        "id": "LIT05",
+        "name": "Architecting an Intentional Life",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT05-IDT5-Architecting-an-Intentional-Life"
+      },
+      {
+        "id": "LIT06",
+        "name": "Architecting Continuous Learning",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT06-IDT6-Architecting-Continuous-Learning"
+      },
+      {
+        "id": "LIT07",
+        "name": "Architecting a Balanced Digital Life",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT07-IDT7-Architecting-a-Balanced-Digital-Life"
+      },
+      {
+        "id": "LIT08",
+        "name": "Architecting Meaningful Relationships",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT08-IDT8-Architecting-Meaningful-Relationships"
+      },
+      {
+        "id": "LIT09",
+        "name": "Architecting Integrity Values",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT09-IDT9-Architecting-Integrity-Values"
+      },
+      {
+        "id": "LIT10",
+        "name": "Architecting a Fulfilling Life",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT10-IDT10-Architecting-a-Fulfilling-Life"
+      },
+      {
+        "id": "LIT11",
+        "name": "Architecting Inner Transformation",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT11-IDT11-Architecting-Inner-Transformation"
+      },
+      {
+        "id": "LIT12",
+        "name": "Architecting a Better World",
+        "url": "https://github.com/nbnayak88/learning-township/tree/main/07-LIT-Leadership-and-Identity-Transformation-Capability-Academy-Source-Sunday/LIT12-IDT12-Architecting-a-Better-World"
+      }
+    ]
+  }
+]

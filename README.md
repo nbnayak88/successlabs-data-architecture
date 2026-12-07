@@ -23,3 +23,9 @@ This architecture stream is a vendor- and product-agnostic foundation for **11 G
 ## Source
 
 Seeded from [Architecture Center Atlas](https://github.com/nbnayak88/architecture-center-atlas/blob/main/architecture-streams/03-data.md). The original stream file is preserved.
+
+## Data Architecture 84 — Applied learning accelerator
+
+[Open the interactive GitHub Pages lab](https://nbnayak88.github.io/successlabs-data-architecture/) · [Learning roadmap](LEARNING-ROADMAP.md) · [84 canonical streams](catalog.json)
+
+13-topic executive discovery sprint, Learner 360 data quality experiment, Founder Intelligence simulation, nine animated BPMN scenarios, and a configurable blueprint explorer across seven Agentic series. All records are synthetic; official Coursera certification requirements are separate.
