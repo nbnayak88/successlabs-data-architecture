@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Warehouse, Lake, Lakehouse, Mesh and Fabric made simple | SuccessLabs Data Architecture</title>
-<meta name="description" content="Five modern data architecture paradigms (warehouse, lake, lakehouse, mesh, fabric) explained simply, with examples across HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, a comparison table, a game-style quest and a BPMN-style flow simulation.">
+<meta name="description" content="Five modern data architecture paradigms (warehouse, lake, lakehouse, mesh, fabric), Mesh within Fabric and the three Fabric access patterns explained simply, with examples across HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, a comparison table, a game-style quest and a BPMN-style flow simulation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap">
@@ -91,7 +91,29 @@ th.hW{background:var(--wt);color:var(--w)}th.hL{background:var(--lt);color:var(-
 .ctl input{accent-color:var(--green);width:18px;height:18px}
 footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font-size:12px}
 .fine{font-size:12px;color:var(--muted)}
-@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.quest{grid-template-columns:1fr}.dcards{grid-template-columns:1fr}}
+.purpose{font-size:12.5px;font-weight:700;margin:2px 0 6px}
+.bX{background:#eceff1;color:#37474f}
+.mfwrap{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:10px}
+.mf{display:grid;gap:10px}
+.mf .layer{border-radius:12px;padding:10px 14px;font-weight:700;font-size:12.5px;text-align:center;display:block;grid-template-columns:none}
+.mf .layer.fab{background:var(--ft);border:2px solid var(--f);color:var(--f)}
+.mf .layer.off{background:#f1f1f1;border:2px dashed #b9b9b9;color:#777}
+.mf .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mf .dom{border-radius:10px;padding:8px;font-size:11.5px;text-align:center;border:2px solid var(--m);background:var(--mt)}
+.mf .dom.src{border:2px dashed #aaa;background:#f4f4f4;color:#666}
+.mf .dom b{display:block;font-size:12px}
+.mf .links{text-align:center;color:var(--muted);font-size:18px;letter-spacing:10px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0}
+.pc{border:1px solid var(--line);border-top:6px solid #397a27;border-radius:14px;padding:14px;background:#fbfdf8}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:10px 0}
+.pickgrid select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.pickgrid label{font-weight:700;font-size:12px;display:block;margin-bottom:4px}
+.sc{display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:12.5px;font-weight:700}
+.sc .bar{height:14px;background:#dfe8d9;border-radius:99px;overflow:hidden}
+.sc .bar i{display:block;height:100%;background:linear-gradient(90deg,#7fbf4d,#397a27);transition:width .4s}
+.sc.top .bar i{background:linear-gradient(90deg,#d9a21b,#a86308)}
+ul.take{padding-left:20px}ul.take li{margin:7px 0}
+@media(max-width:1000px){.mfwrap{grid-template-columns:1fr}.mf .row{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.quest{grid-template-columns:1fr}.dcards{grid-template-columns:1fr}}
 @media(max-width:560px){.grid4{grid-template-columns:1fr}section{padding:16px}header{position:static}}
 @media print{header{position:static}.ctl,.tabs{display:none}}
 </style>
@@ -102,10 +124,13 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
     <strong>SuccessLabs Academy &middot; Applied Data Architecture</strong>
     <nav aria-label="Page sections">
       <a href="#simple">1 Explained simply</a>
-      <a href="#domains">2 Six domains</a>
-      <a href="#compare">3 Comparison</a>
-      <a href="#quest">4 Quest game</a>
-      <a href="#flow">5 BPMN flow</a>
+      <a href="#mf">2 Mesh + Fabric</a>
+      <a href="#patterns">3 Access patterns</a>
+      <a href="#domains">4 Six domains</a>
+      <a href="#compare">5 Comparison</a>
+      <a href="#quest">6 Quest game</a>
+      <a href="#flow">7 BPMN flow</a>
+      <a href="#takeaways">8 Takeaways</a>
     </nav>
   </div>
 </header>
@@ -114,8 +139,8 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
 <section class="hero" id="top">
   <div class="eyebrow">Modern data paradigms &middot; Product-agnostic &middot; Synthetic, illustrative examples</div>
   <h1>Data Warehouse, Data Lake, Data Lakehouse, Data Mesh and Data Fabric, made simple</h1>
-  <p>Five ways to organise data in a company. Learn each with an everyday picture, see it at work in HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, compare them in a table, play a decision quest, then watch the same business question travel through all five in a BPMN-style flow.</p>
-  <div class="note"><strong>The one idea to remember:</strong> Warehouse, Lake and Lakehouse are about <em>where and how data is stored</em> (the Lakehouse blends lake flexibility with warehouse structure). Mesh is about <em>who owns it</em>. Fabric is about <em>how it is connected</em>. They are not rivals, and real companies mix them.</div>
+  <p>Five ways to organise data in a company. Learn each with an everyday picture, see why Mesh and Fabric work best together, pick between Fabric access patterns, see it at work in HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, compare them in a table, play a decision quest, then watch the same business question travel through all of them in a BPMN-style flow.</p>
+  <div class="note"><strong>The one idea to remember:</strong> Warehouse, Lake and Lakehouse are about <em>where and how data is stored</em> (the Lakehouse blends lake flexibility with warehouse structure). Mesh is about <em>who owns it</em>. Fabric is about <em>how it is connected</em>. They are not rivals, and real companies mix them. Mesh and Fabric in particular are a false choice: most enterprises need both.</div>
 </section>
 
 <section id="simple">
@@ -127,8 +152,47 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
     Wins over two separate platforms: no copying between lake and warehouse, one place to govern, and BI and ML read the same data.</div>
 </section>
 
+<section id="mf">
+  <div class="eyebrow">2 &middot; Mesh and Fabric: a false choice</div>
+  <h2>Mesh and Fabric work best together</h2>
+  <p>They are often presented as rivals: decentralise ownership, or centralise intelligence. For most enterprises the answer is both. Domain teams own their data and manage it inside their boundaries (the Mesh principle). A shared semantic and governance layer connects the domains, applies consistent policy and makes data findable and trustworthy across the organisation, without physically consolidating it (the Fabric principle). This combination is sometimes called <strong>Mesh within Fabric</strong>: autonomy at the ownership level, coherence at the access and governance level.</p>
+  <div class="tabs" id="mfTabs" role="tablist" aria-label="Choose an approach">
+    <button data-m="mesh">Mesh only</button>
+    <button data-m="fabric">Fabric only</button>
+    <button data-m="both" class="on">Mesh within Fabric</button>
+  </div>
+  <div class="mfwrap"><div id="mfDiagram"></div><div class="panel" id="mfText" aria-live="polite"></div></div>
+  <h3 style="margin-top:16px">Where does each responsibility end?</h3>
+  <div class="tablewrap"><table style="min-width:640px"><thead><tr><th>Topic</th><th class="hM">Domain team (Mesh)</th><th class="hF">Shared layer (Fabric)</th></tr></thead><tbody>
+    <tr><td>Owning the data and its quality</td><td>Owns and is accountable</td><td>Measures and reports quality</td></tr>
+    <tr><td>Data product contract (meaning, format, service level)</td><td>Defines and stands behind it</td><td>Checks it against shared standards</td></tr>
+    <tr><td>Business definitions across domains</td><td>Contributes its terms</td><td>Maintains the shared semantic model</td></tr>
+    <tr><td>Finding data</td><td>Publishes with good descriptions</td><td>Provides the catalog and discovery</td></tr>
+    <tr><td>Access policy, lineage and audit</td><td>Follows the policy</td><td>Defines and enforces it across domains</td></tr>
+    <tr><td>Physical storage</td><td>Stays inside the domain's boundary</td><td>No forced consolidation</td></tr>
+  </tbody></table></div>
+  <div class="note"><strong>SAP lens:</strong> the SAP Learning course describes SAP Business Data Cloud as built around this model: domain teams manage their own Spaces, while the platform adds a federated semantic layer and governance overlay that spans them. Check the details against your own product version.</div>
+</section>
+
+<section id="patterns">
+  <div class="eyebrow">3 &middot; Data Fabric access patterns</div>
+  <h2>Federation, Replication and Zero Copy</h2>
+  <p>A Data Fabric does not always connect to data in the same way. It offers three access patterns and picks between them using latency, data volume, load on the source system, cost and consumer type. All three are orchestrated inside one fabric.</p>
+  <div class="pcards">
+    <div class="pc"><h3>Federation</h3><span class="fine">Ask the source live</span><p>Like phoning the warehouse every time you need a number. Fresh, but depends on the source answering.</p></div>
+    <div class="pc"><h3>Replication</h3><span class="fine">Keep a prepared copy</span><p>Like stocking your own shelf before customers arrive. Fast for many users, but the stock can be a little old.</p></div>
+    <div class="pc"><h3>Zero Copy</h3><span class="fine">Read the owner's data in place</span><p>Like a shared library: everyone reads the same book, nobody photocopies it.</p></div>
+  </div>
+  <div class="tablewrap"><table id="ptable" style="min-width:860px"></table></div>
+  <p class="fine">Teaching view, written in general terms. Real products differ in what each pattern can do.</p>
+  <h3 style="margin-top:16px">Try it: which pattern fits?</h3>
+  <p>Answer five questions about a data need. The page scores the three patterns with simple, indicative rules.</p>
+  <div class="pickgrid" id="pick"></div>
+  <div id="pickOut" aria-live="polite"></div>
+</section>
+
 <section id="domains">
-  <div class="eyebrow">2 &middot; Examples across the six business domains</div>
+  <div class="eyebrow">4 &middot; Examples across the six business domains</div>
   <h2>The same five ideas in HR, Finance, CRM, Procurement, SCM and BTM</h2>
   <p>Each domain asks one business question. See how each paradigm would answer it. Switch between the table and the card explorer.</p>
   <div class="tabs" role="tablist" aria-label="Domain example view">
@@ -144,25 +208,25 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
 </section>
 
 <section id="compare">
-  <div class="eyebrow">3 &middot; Comparison table</div>
+  <div class="eyebrow">5 &middot; Comparison table</div>
   <h2>Side by side</h2>
   <div class="tablewrap"><table id="cmp"></table></div>
   <p class="fine">Ratings are an indicative teaching view, not benchmarks. The SAP lens row shows typical places these ideas show up in an SAP landscape; check against your own landscape and product versions.</p>
 </section>
 
 <section id="quest">
-  <div class="eyebrow">4 &middot; Game-style simulation</div>
+  <div class="eyebrow">6 &middot; Game-style simulation</div>
   <h2>Data Architect Quest: pick the right paradigm</h2>
-  <p>Six rounds, one per business domain, each set in a different sector. Read the situation and choose the best-fit approach. Score 3 for the best fit, 2 for a good fit, 1 for a weak fit, 0 for a poor fit. Max 18.</p>
+  <p>Ten rounds across business domains, sectors, the Mesh and Fabric question and the three Fabric access patterns. Read the situation and choose the best-fit approach. Score 3 for the best fit, 2 for a good fit, 1 for a weak fit, 0 for a poor fit.</p>
   <div class="quest">
     <div class="panel" id="qPanel" aria-live="polite"></div>
     <div class="panel">
       <h3>Your scoreboard</h3>
-      <div class="stat">Round <strong id="sRound">1</strong> of 6 &middot; Score <strong id="sScore">0</strong> / 18</div>
+      <div class="stat">Round <strong id="sRound">1</strong> of <span id="sTotal"></span> &middot; Score <strong id="sScore">0</strong> / <span id="sMax"></span></div>
       <div class="meter" aria-hidden="true"><i id="sBar"></i></div>
       <div class="stat" id="sRank">Rank: Starter</div>
       <h3 style="margin-top:14px">Rank ladder</h3>
-      <div class="fine">Starter: 0 to 10<br>Pro: 11 to 15<br>Star: 16 to 18</div>
+      <div class="fine" id="sLadder"></div>
       <h3 style="margin-top:14px">Your picks</h3>
       <ol id="sLog" class="fine" style="padding-left:18px;margin:4px 0"></ol>
     </div>
@@ -170,9 +234,9 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
 </section>
 
 <section id="flow">
-  <div class="eyebrow">5 &middot; BPMN-style process diagram</div>
-  <h2>One question, five journeys</h2>
-  <p>The business asks: <strong>"Why did our margin drop last quarter?"</strong> Press Play and watch the same question travel through each of the five architectures. Tick the box to send it down the "No" branch at each gateway and see the rework or alternative path.</p>
+  <div class="eyebrow">7 &middot; BPMN-style process diagram</div>
+  <h2>One question, six journeys</h2>
+  <p>The business asks: <strong>"Why did our margin drop last quarter?"</strong> Press Play and watch the same question travel through each of the five paradigms and the Mesh within Fabric combination. Tick the box to send it down the "No" branch at each gateway and see the rework or alternative path.</p>
   <div class="legend" aria-label="Diagram legend">
     <span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="#e8f8d2" stroke="#397a27" stroke-width="2"/></svg>Start event</span>
     <span><svg width="34" height="22"><rect x="2" y="4" width="30" height="15" rx="4" fill="#fff" stroke="#54764e" stroke-width="2"/></svg>Task</span>
@@ -188,45 +252,60 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
     <label><input type="checkbox" id="bNo"> Take the "No" branch at each gateway</label>
     <span class="fine" id="bStatus">Step 0</span>
   </div>
-  <div class="diagram"><svg id="bpmn" role="img" aria-label="BPMN-style diagram with five swim lanes: Data Warehouse, Data Lake, Data Lakehouse, Data Mesh and Data Fabric, each showing how a business question is answered."></svg></div>
+  <div class="diagram"><svg id="bpmn" role="img" aria-label="BPMN-style diagram with six swim lanes: Data Warehouse, Data Lake, Data Lakehouse, Data Mesh, Data Fabric and Mesh within Fabric, each showing how a business question is answered."></svg></div>
   <div class="tablewrap" style="margin-top:12px"><table id="bCap" style="min-width:700px"></table></div>
-  <p class="fine">A simplified BPMN-style view (one pool, five lanes) for teaching. It is not a complete BPMN 2.0 model.</p>
+  <p class="fine">A simplified BPMN-style view (one pool, six lanes) for teaching. It is not a complete BPMN 2.0 model.</p>
+</section>
+
+<section id="takeaways">
+  <div class="eyebrow">8 &middot; Key takeaways</div>
+  <h2>What to remember</h2>
+  <ul class="take">
+    <li><strong>Data Warehouse:</strong> a centralised, structured store tuned for analytical queries, reporting and BI. It holds cleansed, integrated data, so numbers are consistent and reliable.</li>
+    <li><strong>Data Lake:</strong> keeps data in its raw form, structured or not, and applies structure when you read it (schema on read). Flexible and scalable for large analytics.</li>
+    <li><strong>Data Mesh:</strong> decentralises through domain ownership, data as a product, self-serve infrastructure and federated computational governance.</li>
+    <li><strong>Data Fabric:</strong> connects and governs distributed data through intelligent automation, using metadata, AI and unified access layers, without physically moving everything.</li>
+    <li><strong>Fabric access patterns:</strong> Federation, Replication and Zero Copy, chosen by latency, data volume, load on the source, cost and consumer type, and orchestrated inside one fabric.</li>
+    <li><strong>Data Lakehouse:</strong> merges lake flexibility with warehouse governance, so analytics and machine learning run on one governed platform.</li>
+    <li><strong>Mesh and Fabric:</strong> not competitors. Domains own the data, and a shared semantic and governance layer connects and governs it.</li>
+  </ul>
+  <div class="note"><strong>The architect's job:</strong> do not pick a winner. Integrate the paradigms strategically, so the ecosystem can adapt, interoperate and evolve as your organisation's data maturity grows.</div>
 </section>
 
 </main>
-<footer>SuccessLabs Academy &middot; Applied Data Architecture &middot; Concept: modern data paradigms (warehouse, lake, lakehouse, mesh, fabric) &middot; Synthetic and illustrative examples only. No real company data or live integrations.</footer>
+<footer>SuccessLabs Academy &middot; Applied Data Architecture &middot; Concept: modern data paradigms (warehouse, lake, lakehouse, mesh, fabric) &middot; Synthetic and illustrative examples only. No real company data or live integrations. Concepts follow the SAP Learning course <a href="https://learning.sap.com/courses/becoming-an-sap-data-architect/introducing-contemporary-data-architecture-patterns_bd20c8e0-23fb-41b6-9943-64b9cb1a2bfd">Becoming an SAP Data Architect</a>; explanations and examples are written for SuccessLabs learners.</footer>
 
 <script>
 (function(){
 "use strict";
 var P=[
- {k:"W",name:"Data Warehouse",emoji:"🏬",pic:"The supermarket",
+ {k:"W",name:"Data Warehouse",emoji:"🏬",pic:"The supermarket",purpose:"Governance and consistency",
   story:"Goods are cleaned, packed, labelled and put on shelves before you shop, so you can trust what you pick up.",
-  line:"Data is cleaned and organised before it is stored, so reports are fast and trusted.",
+  line:"A centralised, structured store tuned for analytical queries, reporting and BI. It holds cleansed, integrated data, so numbers are consistent and reliable.",
   best:"Financial reporting, KPI dashboards, historical analysis.",watch:"Slow to change. Needs design and agreement up front."},
- {k:"L",name:"Data Lake",emoji:"🌊",pic:"The big lake",
+ {k:"L",name:"Data Lake",emoji:"🌊",pic:"The big lake",purpose:"Agility and exploration",
   story:"Everything flows in as it is, structured or not. You decide later what to drink, what to fish and where to sail.",
-  line:"Raw, semi-structured and unstructured data lands at scale, ready for advanced analytics and machine learning.",
+  line:"Keeps data in its raw, original form, structured or not, and applies structure when you read it (schema on read). Flexible and scalable for large analytics.",
   best:"Machine learning, logs, text, images, sensor data, exploration.",watch:"Turns into a swamp without a catalog, quality rules and ownership."},
- {k:"H",name:"Data Lakehouse",emoji:"\uD83C\uDFE1",pic:"The lakeside market",
+ {k:"H",name:"Data Lakehouse",emoji:"🏡",pic:"The lakeside market",purpose:"Unified analytics and operations under one scalable model",
   story:"A market built right on the lake. The catch arrives raw and is sorted, labelled and checked on the same site, so you get lake freshness and shop-shelf trust without trucking it to a second building.",
-  line:"One platform that keeps cheap, flexible lake storage and adds warehouse-style structure: tables, transactions, quality rules and fast SQL.",
+  line:"Merges lake flexibility with warehouse governance, so analytics and machine learning run on one governed platform.",
   best:"Teams that need machine learning on raw data and trusted reporting, without running two platforms and two copies.",watch:"Needs discipline: clear layers, governance and the right table-format and engine skills. It does not fix ownership problems by itself."},
- {k:"M",name:"Data Mesh",emoji:"🍜",pic:"The food court",
+ {k:"M",name:"Data Mesh",emoji:"🍜",pic:"The food court",purpose:"Decentralised ownership aligned with business expertise",
   story:"Each stall cooks, owns and sells its own dish, but all stalls follow the same hygiene rules and accept the same payment.",
-  line:"Business domains own, build and publish their data as products, under shared governance and standards.",
+  line:"Four ideas: domain ownership, data as a product, self-serve infrastructure and federated computational governance.",
   best:"Large organisations where one central data team has become the bottleneck.",watch:"Needs capable domain teams and strong shared standards. It is as much an operating model as technology."},
- {k:"F",name:"Data Fabric",emoji:"🕸️",pic:"The smart switchboard",
+ {k:"F",name:"Data Fabric",emoji:"🕸️",pic:"The smart switchboard",purpose:"Easier discovery and access through AI-driven automation",
   story:"It does not move everything into one place. It knows where everything is and connects you safely, using rules.",
-  line:"A metadata-driven layer connects data, tools and environments, on-premises and cloud, for real-time visibility, self-service and policy-based governance.",
-  best:"Data spread across clouds and systems, fast self-service, policy control.",watch:"Only as good as its metadata. Live queries across systems can be slow."}
+  line:"Connects and governs distributed data through intelligent automation: metadata, AI and unified access layers, without physically moving everything. Access patterns: federation, replication, zero copy.",
+  best:"Data spread across clouds and systems, fast self-service, policy control.",watch:"Only as good as its metadata. Live queries across systems can be slow, so the access pattern matters."}
 ];
 var K={W:0,L:1,M:2,F:3};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
 /* 1 simple cards */
 document.getElementById("simpleCards").innerHTML=P.map(function(p){
- return '<article class="card '+p.k+'"><div class="emoji" aria-hidden="true">'+p.emoji+'</div><h3>'+p.name+'</h3><span class="tag">'+p.pic+'</span><p>'+esc(p.story)+'</p><dl><dt>In one line</dt><dd>'+esc(p.line)+'</dd><dt>Best for</dt><dd>'+esc(p.best)+'</dd><dt>Watch out</dt><dd>'+esc(p.watch)+'</dd></dl></article>';
+ return '<article class="card '+p.k+'"><div class="emoji" aria-hidden="true">'+p.emoji+'</div><h3>'+p.name+'</h3><span class="tag">'+p.pic+'</span><p class="purpose">Purpose: '+esc(p.purpose)+'</p><p>'+esc(p.story)+'</p><dl><dt>In one line</dt><dd>'+esc(p.line)+'</dd><dt>Best for</dt><dd>'+esc(p.best)+'</dd><dt>Watch out</dt><dd>'+esc(p.watch)+'</dd></dl></article>';
 }).join("");
 
 /* 2 domains */
@@ -293,6 +372,8 @@ vT.onclick=function(){setView(true);};vC.onclick=function(){setView(false);};
 
 /* 3 compare */
 var R=[
+ ["Purpose",["Governance and consistency","Agility and exploration","Unified analytics and operations under one scalable model","Decentralised ownership aligned with business expertise","Easier discovery and access through AI-driven automation"]],
+ ["Key ideas inside",["Consolidate, cleanse, integrate","Raw storage, schema on read","Layers, open tables, one governed platform","Domain ownership, data as a product, self-serve platform, federated governance","Metadata, AI automation, unified access layer; federation, replication, zero copy"]],
  ["One-line idea",["Clean first, then store, for trusted reporting.","Store everything raw first, decide later.","One platform: lake storage with warehouse-style structure and reliability.","Domains own data and publish it as products.","Connect data where it lives using metadata."]],
  ["Everyday picture",["The supermarket","The big lake","The lakeside market","The food court","The smart switchboard"]],
  ["What goes in",["Structured, curated business data","Raw, semi-structured and unstructured data","Raw and curated data together, in layers (raw, refined, curated)","Whatever each domain chooses to publish as a product","Any source, mostly left where it is"]],
@@ -359,16 +440,38 @@ var S=[
         H:[1,"Impact analysis is about relationships across tools. Copying everything into one platform spends budget you do not have and still needs the links built."],
         M:[1,"Helpful later, but it needs ownership changes and time the programme does not have."],
         F:[3,"Best fit. Link the tools through shared metadata and relationships, so impact questions run across them without rebuilding anything."]},
-  note:"Impact analysis is a relationships problem. Metadata that links things is the key ingredient."}
+  note:"Impact analysis is a relationships problem. Metadata that links things is the key ingredient."},
+ {dom:"Cross-domain",sector:"Utilities",sit:"Every business domain already owns and publishes its own data products. But nobody outside a domain can find them, policies differ from domain to domain, and a regulator asks for consistent access control and lineage across all of them. Moving everything into one store is ruled out.",
+  opts:{W:[1,"Consolidating everything is ruled out, and it would recreate the central bottleneck."],
+        M:[1,"Ownership is in place, but on its own it leaves discovery, consistent policy and lineage to chance."],
+        F:[2,"A shared layer would fix discovery and policy, but it works best when domains own and stand behind their data products."],
+        X:[3,"Best fit. Mesh within Fabric: domains own their data, and a shared semantic and governance layer makes it findable, consistent and trusted without physical consolidation."]},
+  note:"It is not either-or. Be clear where domain responsibility ends and the shared layer begins."},
+ {dom:"Finance",sector:"Health Care",sit:"Analysts need a daily consolidated cost report built from a hospital billing system that slows badly when queried during the day. The data is 3 TB, a nightly refresh is acceptable, and 200 analysts will use the report.",
+  opts:{FED:[1,"Every analyst query would hit the billing system live during the day, with 200 users and 3 TB. It would slow the system down."],
+        REP:[3,"Best fit. Copy the data ahead of time, each night, into the analytic store: it handles the volume, protects the fragile source and suits heavy repeated use."],
+        ZC:[2,"Reading shared data in place avoids a duplicate, but the source platform must support sharing, and the busy system still needs to prepare the shared data."]},
+  note:"Replication protects fragile sources and suits heavy, repeated analysis. The price is data that is stale by design, plus a second copy to govern."},
+ {dom:"CRM",sector:"Communication Services",sit:"A compliance officer must check a customer's current consent status, held in a source system in another country. Lookups are occasional, the record changes minute by minute, and policy says the data may not be copied out.",
+  opts:{FED:[3,"Best fit. Query the source in place at the moment of need: always fresh, tiny volume, and no copy leaves the country."],
+        REP:[0,"Copying breaks the rule, and the copy would be out of date within minutes."],
+        ZC:[2,"Sharing in place also avoids a copy, but both sides must support it, which is more setup than a few occasional lookups need."]},
+  note:"Federation shines for small, occasional, always-fresh lookups. It struggles with big volumes and heavy concurrent use."},
+ {dom:"Supply chain",sector:"Consumer Staples",sit:"Two business units run on different data platforms. Both need the same curated 50 TB sales table, close to real time, and finance will not pay to store it twice.",
+  opts:{FED:[1,"Pushing big queries across platforms every time would be slow and costly in compute."],
+        REP:[1,"It duplicates 50 TB, adds lag and creates a second thing to govern."],
+        ZC:[3,"Best fit. The owner shares the governed table in place and the other platform reads it directly: no duplicate storage and no copy lag."]},
+  note:"Zero Copy needs both platforms to support sharing, plus a clear agreement on access and responsibility."}
 ];
-var NAMES={W:"Data Warehouse",L:"Data Lake",H:"Data Lakehouse",M:"Data Mesh",F:"Data Fabric",B:"Lake feeding a Warehouse (two platforms)"};
-var SUB={W:"Clean first, then store",L:"Store raw, decide later",H:"One platform: lake flexibility, warehouse structure",M:"Domains own data products",F:"Connect where data lives",B:"Raw in the lake, curated KPIs in a warehouse"};
+var NAMES={W:"Data Warehouse",L:"Data Lake",H:"Data Lakehouse",M:"Data Mesh",F:"Data Fabric",B:"Lake feeding a Warehouse (two platforms)",X:"Mesh within Fabric (use both)",FED:"Federation (query in place)",REP:"Replication (copy ahead of time)",ZC:"Zero Copy (share in place)"};
+var SUB={W:"Clean first, then store",L:"Store raw, decide later",H:"One platform: lake flexibility, warehouse structure",M:"Domains own data products",F:"Connect where data lives",B:"Raw in the lake, curated KPIs in a warehouse",X:"Domains own, a shared layer connects and governs",FED:"Ask the source live",REP:"Keep a prepared copy",ZC:"Read the owner's data in place"};
 var qi=0,score=0,answered=false,log=[];
-function rank(s){return s>=16?"Star":s>=11?"Pro":"Starter";}
+var MAX=S.length*3,STAR=Math.ceil(MAX*0.88),PRO=Math.ceil(MAX*0.6);
+function rank(s){return s>=STAR?"Star":s>=PRO?"Pro":"Starter";}
 function sb(){
- document.getElementById("sRound").textContent=Math.min(qi+1,6);
+ document.getElementById("sRound").textContent=Math.min(qi+1,S.length);document.getElementById("sTotal").textContent=S.length;document.getElementById("sMax").textContent=MAX;document.getElementById("sLadder").innerHTML="Starter: 0 to "+(PRO-1)+"<br>Pro: "+PRO+" to "+(STAR-1)+"<br>Star: "+STAR+" to "+MAX;
  document.getElementById("sScore").textContent=score;
- document.getElementById("sBar").style.width=(score/18*100)+"%";
+ document.getElementById("sBar").style.width=(score/MAX*100)+"%";
  document.getElementById("sRank").innerHTML="Rank: <strong>"+rank(score)+"</strong>";
  document.getElementById("sLog").innerHTML=log.map(function(l){return "<li>"+esc(l)+"</li>";}).join("");
 }
@@ -376,7 +479,7 @@ function renderQ(){
  var panel=document.getElementById("qPanel");
  if(qi>=S.length){
   var r=rank(score);
-  panel.innerHTML='<h3>Quest complete: you are a '+r+'</h3><p>You scored <strong>'+score+' / 18</strong>.</p><p>'+(r==="Star"?"You match paradigms to needs like an architect, including when to combine them.":r==="Pro"?"Solid judgement. Revisit the rounds where a combination or a metadata-led answer was better.":"A good start. Re-read the comparison table, then play again and look for what the situation really needs: trust, flexibility, ownership or connection.")+'</p><button id="again" class="on">Play again</button>';
+  panel.innerHTML='<h3>Quest complete: you are a '+r+'</h3><p>You scored <strong>'+score+' / '+MAX+'</strong>.</p><p>'+(r==="Star"?"You match paradigms to needs like an architect, including when to combine them.":r==="Pro"?"Solid judgement. Revisit the rounds where a combination or a metadata-led answer was better.":"A good start. Re-read the comparison table, then play again and look for what the situation really needs: trust, flexibility, ownership or connection.")+'</p><button id="again" class="on">Play again</button>';
   document.getElementById("again").onclick=function(){qi=0;score=0;log=[];answered=false;sb();renderQ();};
   sb();return;
  }
@@ -406,7 +509,8 @@ var LANES=[
  {k:"L",name:"Data Lake",col:"#13817a",tint:"#e0f5f3"},
  {k:"H",name:"Data Lakehouse",col:"#5b4bb7",tint:"#ece9fa"},
  {k:"M",name:"Data Mesh",col:"#a86308",tint:"#fcf0dc"},
- {k:"F",name:"Data Fabric",col:"#b83273",tint:"#fbe6f0"}
+ {k:"F",name:"Data Fabric",col:"#b83273",tint:"#fbe6f0"},
+ {k:"X",name:"Mesh within Fabric",col:"#37474f",tint:"#eceff1"}
 ];
 var N={
  w0:{l:0,c:0,t:"start",s:"Question|asked",d:"Finance asks why margin dropped last quarter.",who:"Business user"},
@@ -445,18 +549,26 @@ var N={
  fm:{l:4,c:4,t:"task",o:1.3,s:"Mask or request|approval",d:"No: sensitive fields are masked or approval is requested.",who:"Policy engine"},
  f4:{l:4,c:4,t:"task",o:-0.0,s:"Connect to live|data (federate)",d:"The query reaches the data where it is, with no big copy.",who:"Fabric layer"},
  f5:{l:4,c:5,t:"task",s:"Unified view|returned",d:"One joined-up result comes back to the user.",who:"Fabric layer"},
- f6:{l:4,c:6,t:"end",s:"Answer,|no big copy",d:"The business gets a live answer without a mass copy of data.",who:"Business user"}
+ f6:{l:4,c:6,t:"end",s:"Answer,|no big copy",d:"The business gets a live answer without a mass copy of data.",who:"Business user"},
+ x0:{l:5,c:0,t:"start",s:"Question|asked",d:"The same margin question arrives.",who:"Business user"},
+ x1:{l:5,c:1,t:"task",s:"Ask through the|semantic layer",d:"Fabric principle: the user asks in business terms, and the shared layer routes the question.",who:"Fabric layer"},
+ x2:{l:5,c:2,t:"task",s:"Domain serves its|data product",d:"Mesh principle: the owning domain publishes the product and stands behind its quality.",who:"Domain team"},
+ x3:{l:5,c:3,t:"gate",s:"Meets standards|and policy?",d:"Shared standards and access policy are checked across domains.",who:"Federated governance"},
+ x4:{l:5,c:4,t:"task",s:"Fabric picks|access pattern",d:"Federation, replication or zero copy is chosen by latency, volume, source load, cost and consumer.",who:"Fabric layer"},
+ x5:{l:5,c:5,t:"task",s:"Unified, trusted|view returned",d:"One governed view comes back, assembled from domain-owned products.",who:"Fabric layer"},
+ x6:{l:5,c:6,t:"end",s:"Answer: owned,|governed, no big copy",d:"The business gets an answer from owned products, under consistent policy, with no forced consolidation.",who:"Business user"}
 };
 var E=[
  ["w0","w1"],["w1","w2"],["w2","w3"],["w3","w4"],["w4","w5","Yes","h"],["w5","w6"],["w4","w2","No: fix and reload","loop",1],
  ["l0","l1"],["l1","l2"],["l2","l3"],["l3","l4","No","ur"],["l3","l5","Yes","dr"],["l4","l7"],["l5","l7"],["l7","l6"],
  ["h0","h1"],["h1","h2"],["h2","h3"],["h3","h4"],["h4","h5","Yes","h"],["h5","h6"],["h4","h3","No: fix and re-run","loop",1],
  ["m0","m1"],["m1","m2"],["m2","m3"],["m3","m4","Yes","h"],["m4","m5"],["m5","m6"],["m3","m2","No: fix the contract","loop",1],
- ["f0","f1"],["f1","f2"],["f2","f3"],["f3","f4","Yes","h"],["f3","fm","No","dr",1],["fm","f4","","up",1],["f4","f5"],["f5","f6"]
+ ["f0","f1"],["f1","f2"],["f2","f3"],["f3","f4","Yes","h"],["f3","fm","No","dr",1],["fm","f4","","up",1],["f4","f5"],["f5","f6"],
+ ["x0","x1"],["x1","x2"],["x2","x3"],["x3","x4","Yes","h"],["x4","x5"],["x5","x6"],["x3","x2","No: domain fixes product","loop",1]
 ];
 var PATH={
- yes:{W:["w0","w1","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l5","l7","l6"],M:["m0","m1","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","f4","f5","f6"],H:["h0","h1","h2","h3","h4","h5","h6"]},
- no:{W:["w0","w1","w2","w3","w4","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l4","l7","l6"],M:["m0","m1","m2","m3","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","fm","f4","f5","f6"],H:["h0","h1","h2","h3","h4","h3","h4","h5","h6"]}
+ yes:{W:["w0","w1","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l5","l7","l6"],M:["m0","m1","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","f4","f5","f6"],H:["h0","h1","h2","h3","h4","h5","h6"],X:["x0","x1","x2","x3","x4","x5","x6"]},
+ no:{W:["w0","w1","w2","w3","w4","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l4","l7","l6"],M:["m0","m1","m2","m3","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","fm","f4","f5","f6"],H:["h0","h1","h2","h3","h4","h3","h4","h5","h6"],X:["x0","x1","x2","x3","x2","x3","x4","x5","x6"]}
 };
 var CX0=200,CXS=155,LH=160,LW=1240,TOP=8,NOFF=38;
 function px(id){return CX0+N[id].c*CXS;}
@@ -476,7 +588,7 @@ function build(){
   var y=TOP+i*LH,g=el("g",{"class":"lane"},svg);
   el("rect",{x:4,y:y,width:LW-8,height:LH-6,rx:10,fill:L.tint,stroke:L.col,"stroke-width":1.5,"fill-opacity":.55},g);
   el("rect",{x:4,y:y,width:34,height:LH-6,rx:10,fill:L.col},g);
-  var t=el("text",{x:0,y:0,transform:"translate(26,"+(y+(LH-6)/2)+") rotate(-90)","text-anchor":"middle","font-size":13,"font-weight":700,fill:"#fff",style:"fill:#fff"},g,L.name);
+  var t=el("text",{x:0,y:0,transform:"translate(26,"+(y+(LH-6)/2)+") rotate(-90)","text-anchor":"middle","font-size":(L.name.length>16?11.5:13),"font-weight":700,fill:"#fff",style:"fill:#fff"},g,L.name);
  });
  E.forEach(function(e){
   var a=e[0],b=e[1],lab=e[2],rt=e[3]||"h",rw=e[4];
@@ -533,7 +645,7 @@ function draw(){
  });
  document.getElementById("bCap").innerHTML=rows+'</tbody>';
  var done=step>=maxLen()-1;
- document.getElementById("bStatus").textContent=done?"Finished: all five lanes delivered an answer":"Step "+(step+1)+" of "+maxLen();
+ document.getElementById("bStatus").textContent=done?"Finished: all six lanes delivered an answer":"Step "+(step+1)+" of "+maxLen();
  document.getElementById("bStep").disabled=done;
  if(done&&timer){clearInterval(timer);timer=null;document.getElementById("bPlay").innerHTML="&#9654; Play again";}
 }
@@ -548,6 +660,60 @@ function reset(){if(timer){clearInterval(timer);timer=null;}document.getElementB
 document.getElementById("bReset").onclick=reset;
 document.getElementById("bNo").onchange=reset;
 draw();
+
+/* Mesh and Fabric */
+var DOMS=[["HR","Workforce"],["Finance","Ledger"],["CRM","Customer"],["Procurement","Supplier"],["SCM","Stock"],["BTM","Benefits"]];
+var MFD={
+ mesh:{t:"Mesh only",g:"Domain ownership and accountability sit with the people who know the data. Each domain can move fast.",r:"Silos: inconsistent definitions and policies, and data that is hard to find across domains."},
+ fabric:{t:"Fabric only",g:"Discovery, consistent access and policy, and one semantic view across sources, without physical consolidation.",r:"Ownership and quality accountability stay vague, and the shared layer can become a bottleneck for meaning."},
+ both:{t:"Mesh within Fabric",g:"Domains own and publish trusted products, while the shared layer makes them findable, consistent and governed across the organisation.",r:"Needs clear boundaries between domain and shared responsibilities, and maturity in both."}
+};
+function renderMF(mode){
+ var fab=mode!=="mesh",own=mode!=="fabric",h='<div class="mf">';
+ h+=fab?'<div class="layer fab">Fabric layer: shared semantic model, catalog and discovery, policy and governance, AI-driven automation</div>':'<div class="layer off">No shared layer: each domain publishes on its own</div>';
+ h+='<div class="links" aria-hidden="true">&#8597; &#8597; &#8597;</div><div class="row">';
+ h+=DOMS.map(function(d){return own?'<div class="dom"><b>'+d[0]+' domain</b>owns the &quot;'+d[1]+'&quot; data product</div>':'<div class="dom src"><b>'+d[0]+' systems</b>sources, owner unclear</div>';}).join("");
+ h+='</div></div>';
+ document.getElementById("mfDiagram").innerHTML=h;
+ var m=MFD[mode];
+ document.getElementById("mfText").innerHTML='<h3>'+m.t+'</h3><p><strong>You get:</strong> '+esc(m.g)+'</p><p><strong>Watch out:</strong> '+esc(m.r)+'</p>';
+ Array.prototype.forEach.call(document.querySelectorAll("#mfTabs button"),function(b){b.className=b.getAttribute("data-m")===mode?"on":"";});
+}
+Array.prototype.forEach.call(document.querySelectorAll("#mfTabs button"),function(b){b.onclick=function(){renderMF(b.getAttribute("data-m"));};});
+renderMF("both");
+
+/* Fabric access patterns */
+var PT=[
+ ["How it works","The query goes to the source at run time and results are combined on the fly.","Data is copied into a target store, on a schedule or as changes happen, before anyone asks.","The owner shares governed data in place and the consumer reads it directly, without making its own copy."],
+ ["Latency","Freshest possible, but speed depends on the sources and the network.","As fresh as the last refresh, from daily batches to near real time.","Near real time, because consumers read the live shared data."],
+ ["Data volume","Best for small to medium results.","Handles very large volumes well.","Handles large volumes without duplicating them."],
+ ["Load on the source","Adds load to the source at query time.","Load moves to the copy window. Consumers never touch the source.","Low, once the owner has published the shared data."],
+ ["Cost","No duplicate storage. Pays in compute and network per query.","Storage plus pipeline cost, and another copy to govern.","No duplicate storage, but needs platforms that support sharing."],
+ ["Best consumers","Few or occasional users, lookups, ad hoc questions.","Many analysts, dashboards, heavy repeated workloads, machine learning.","Another platform or partner that needs the same governed data."],
+ ["Main risk","Slow or failing if a source is slow or down.","Stale data and duplicated governance.","Depends on both sides supporting sharing, and on clear agreements."],
+ ["SAP lens (illustrative)","Shows up as remote or federated access across SAP and non-SAP sources.","Shows up as replication of data into a central store.","Shows up as sharing with partner data platforms without copying. Check your product versions."]
+];
+document.getElementById("ptable").innerHTML='<thead><tr><th>Factor</th><th>Federation<br><span style="font-weight:400">query in place</span></th><th>Replication<br><span style="font-weight:400">copy ahead of time</span></th><th>Zero Copy<br><span style="font-weight:400">share in place</span></th></tr></thead><tbody>'+PT.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>';}).join("")+'</tbody>';
+var PF=[
+ ["fresh","How fresh must the data be?",[["Live (seconds to minutes)",{FED:2,REP:-1,ZC:2}],["Hourly",{FED:1,REP:1,ZC:1}],["Daily is fine",{FED:0,REP:2,ZC:1}]],1],
+ ["vol","How much data?",[["Small (lookups)",{FED:2,REP:0,ZC:0}],["Medium",{FED:0,REP:1,ZC:1}],["Large (terabytes)",{FED:-2,REP:2,ZC:2}]],1],
+ ["load","Can the source take extra load?",[["No, it is fragile or busy",{FED:-2,REP:2,ZC:1}],["Yes, some load is fine",{FED:1,REP:0,ZC:0}]],1],
+ ["cost","Is duplicating data a cost or governance worry?",[["Yes, avoid duplicates",{FED:1,REP:-1,ZC:2}],["No, storage is not a concern",{FED:0,REP:1,ZC:0}]],0],
+ ["who","Who will consume it?",[["A few people, occasionally",{FED:2,REP:0,ZC:0}],["Many analysts and dashboards",{FED:-1,REP:2,ZC:1}],["Another platform or partner",{FED:0,REP:0,ZC:2}]],1]
+];
+var PN={FED:"Federation",REP:"Replication",ZC:"Zero Copy"};
+var PX={FED:"Ask the source live. Best for small, occasional, always-fresh lookups where a copy is not allowed or not worth it.",REP:"Keep a prepared copy. Best for large, repeated analysis that must not hit the source, where slightly stale data is fine.",ZC:"Read the owner's data in place through sharing. Best for large, fresh, cross-platform use where you do not want to duplicate or pay twice."};
+document.getElementById("pick").innerHTML=PF.map(function(f){return '<div><label for="pf_'+f[0]+'">'+f[1]+'</label><select id="pf_'+f[0]+'">'+f[2].map(function(o,i){return '<option value="'+i+'"'+(i===f[3]?" selected":"")+'>'+o[0]+'</option>';}).join("")+'</select></div>';}).join("");
+function scorePick(){
+ var tot={FED:0,REP:0,ZC:0},mn={FED:0,REP:0,ZC:0},mx={FED:0,REP:0,ZC:0};
+ PF.forEach(function(f){var i=+document.getElementById("pf_"+f[0]).value;["FED","REP","ZC"].forEach(function(k){tot[k]+=f[2][i][1][k];var vals=f[2].map(function(o){return o[1][k];});mn[k]+=Math.min.apply(null,vals);mx[k]+=Math.max.apply(null,vals);});});
+ var best=Math.max(tot.FED,tot.REP,tot.ZC),tops=["FED","REP","ZC"].filter(function(k){return tot[k]===best;});
+ var h=["FED","REP","ZC"].map(function(k){var pct=Math.round((tot[k]-mn[k])/(mx[k]-mn[k])*100);return '<div class="sc'+(tot[k]===best?" top":"")+'"><span>'+PN[k]+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><span>'+tot[k]+'</span></div>';}).join("");
+ h+='<div class="note"><strong>Suggested: '+tops.map(function(k){return PN[k];}).join(" or ")+'.</strong> '+tops.map(function(k){return esc(PX[k]);}).join(" ")+(tops.length>1?" The scores are close, so decide on the factor that matters most to you.":"")+'</div>';
+ document.getElementById("pickOut").innerHTML=h;
+}
+PF.forEach(function(f){document.getElementById("pf_"+f[0]).onchange=scorePick;});
+scorePick();
 })();
 </script>
 </body>
