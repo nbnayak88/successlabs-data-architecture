@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Warehouse, Lake, Mesh and Fabric made simple | SuccessLabs Data Architecture</title>
-<meta name="description" content="Four modern data architecture paradigms explained simply, with examples across HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, a comparison table, a game-style quest and a BPMN-style flow simulation.">
+<title>Warehouse, Lake, Lakehouse, Mesh and Fabric made simple | SuccessLabs Data Architecture</title>
+<meta name="description" content="Five modern data architecture paradigms (warehouse, lake, lakehouse, mesh, fabric) explained simply, with examples across HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, a comparison table, a game-style quest and a BPMN-style flow simulation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap">
 <style>
 :root{--ink:#193d1f;--muted:#4b6350;--line:#cfdfc7;--soft:#f5ffe4;--green:#397a27;
---w:#2d6cb5;--wt:#e6f0fb;--l:#13817a;--lt:#e0f5f3;--m:#a86308;--mt:#fcf0dc;--f:#b83273;--ft:#fbe6f0}
+--w:#2d6cb5;--wt:#e6f0fb;--l:#13817a;--lt:#e0f5f3;--m:#a86308;--mt:#fcf0dc;--f:#b83273;--ft:#fbe6f0;--h:#5b4bb7;--ht:#ece9fa}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:14px/1.7 Comfortaa,system-ui,sans-serif;color:var(--ink);background:#f7faf4}
@@ -30,8 +30,9 @@ h3{font-size:16px;margin:0 0 6px}
 .eyebrow{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.02em}
 p{margin:6px 0 12px}
 .note{background:#f5f9ee;border-left:4px solid #91b66a;padding:12px 14px;border-radius:6px;font-size:13px;margin:12px 0}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;border-top-width:6px}
+.layers{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.layers span.l{padding:7px 12px;border-radius:10px;font-weight:700;font-size:12px;border:1px solid var(--line)}.layers .arrow{color:var(--muted);font-weight:700}
 .card .emoji{font-size:30px;line-height:1}
 .card .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin:4px 0 8px}
 .card dl{margin:8px 0 0;font-size:12.5px}
@@ -41,6 +42,7 @@ p{margin:6px 0 12px}
 .L{border-top-color:var(--l)}.L .tag,.bL{background:var(--lt);color:var(--l)}
 .M{border-top-color:var(--m)}.M .tag,.bM{background:var(--mt);color:var(--m)}
 .F{border-top-color:var(--f)}.F .tag,.bF{background:var(--ft);color:var(--f)}
+.H{border-top-color:var(--h)}.H .tag,.bH{background:var(--ht);color:var(--h)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 button{border:1px solid #9ebc8a;color:var(--ink);background:#f4fce8;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;min-height:40px}
 button:hover{background:#e8f8d2}
@@ -48,17 +50,17 @@ button.on{background:linear-gradient(120deg,#d9f99d,#b1e18e);border-color:#7fac6
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6d9e37;outline-offset:2px}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:900px;text-align:left;font-size:12.5px}
+table{border-collapse:collapse;width:100%;min-width:1150px;text-align:left;font-size:12.5px}
 th,td{padding:10px 12px;border-bottom:1px solid #e0e9da;vertical-align:top}
 th{background:#eff8e4;font-size:12px;position:sticky;top:0}
 td:first-child,th:first-child{background:#f7fcef;font-weight:700;min-width:130px}
-th.hW{background:var(--wt);color:var(--w)}th.hL{background:var(--lt);color:var(--l)}th.hM{background:var(--mt);color:var(--m)}th.hF{background:var(--ft);color:var(--f)}
+th.hW{background:var(--wt);color:var(--w)}th.hL{background:var(--lt);color:var(--l)}th.hM{background:var(--mt);color:var(--m)}th.hF{background:var(--ft);color:var(--f)}th.hH{background:var(--ht);color:var(--h)}
 .bars{display:inline-flex;gap:3px;vertical-align:middle}
 .bars i{width:16px;height:9px;border-radius:3px;background:#dfe8d9;display:block}
-.bars.W i.on{background:var(--w)}.bars.L i.on{background:var(--l)}.bars.M i.on{background:var(--m)}.bars.F i.on{background:var(--f)}
+.bars.W i.on{background:var(--w)}.bars.L i.on{background:var(--l)}.bars.M i.on{background:var(--m)}.bars.F i.on{background:var(--f)}.bars.H i.on{background:var(--h)}
 .dcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dcard{border-radius:14px;padding:14px;border:1px solid var(--line)}
-.dcard.W{background:var(--wt)}.dcard.L{background:var(--lt)}.dcard.M{background:var(--mt)}.dcard.F{background:var(--ft)}
+.dcard.W{background:var(--wt)}.dcard.L{background:var(--lt)}.dcard.M{background:var(--mt)}.dcard.F{background:var(--ft)}.dcard.H{background:var(--ht)}
 .dcard h4{margin:0 0 4px;font-size:14px}
 .q{background:#fff6dc;border:1px solid #eacb81;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:700}
 .quest{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
@@ -111,20 +113,23 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
 
 <section class="hero" id="top">
   <div class="eyebrow">Modern data paradigms &middot; Product-agnostic &middot; Synthetic, illustrative examples</div>
-  <h1>Data Warehouse, Data Lake, Data Mesh and Data Fabric, made simple</h1>
-  <p>Four ways to organise data in a company. Learn each with an everyday picture, see it at work in HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, compare them in a table, play a decision quest, then watch the same business question travel through all four in a BPMN-style flow.</p>
-  <div class="note"><strong>The one idea to remember:</strong> Warehouse and Lake are about <em>where and how data is stored</em>. Mesh is about <em>who owns it</em>. Fabric is about <em>how it is connected</em>. They are not rivals, and real companies mix them.</div>
+  <h1>Data Warehouse, Data Lake, Data Lakehouse, Data Mesh and Data Fabric, made simple</h1>
+  <p>Five ways to organise data in a company. Learn each with an everyday picture, see it at work in HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, compare them in a table, play a decision quest, then watch the same business question travel through all five in a BPMN-style flow.</p>
+  <div class="note"><strong>The one idea to remember:</strong> Warehouse, Lake and Lakehouse are about <em>where and how data is stored</em> (the Lakehouse blends lake flexibility with warehouse structure). Mesh is about <em>who owns it</em>. Fabric is about <em>how it is connected</em>. They are not rivals, and real companies mix them.</div>
 </section>
 
 <section id="simple">
   <div class="eyebrow">1 &middot; Explained simply</div>
-  <h2>Four pictures, four ideas</h2>
+  <h2>Five pictures, five ideas</h2>
   <div class="grid4" id="simpleCards"></div>
+  <div class="note" style="margin-top:16px"><strong>Inside a lakehouse:</strong> data usually moves through layers on the same platform, so one copy serves both reports and machine learning. A common naming is bronze, silver and gold.
+    <div class="layers" aria-label="Lakehouse layers"><span class="l bL">Raw layer (bronze)<br><small>Data exactly as it arrived</small></span><span class="arrow" aria-hidden="true">&rarr;</span><span class="l bH">Refined layer (silver)<br><small>Cleaned, structured, validated</small></span><span class="arrow" aria-hidden="true">&rarr;</span><span class="l bW">Curated layer (gold)<br><small>Business-ready tables and KPIs</small></span></div>
+    Wins over two separate platforms: no copying between lake and warehouse, one place to govern, and BI and ML read the same data.</div>
 </section>
 
 <section id="domains">
   <div class="eyebrow">2 &middot; Examples across the six business domains</div>
-  <h2>The same four ideas in HR, Finance, CRM, Procurement, SCM and BTM</h2>
+  <h2>The same five ideas in HR, Finance, CRM, Procurement, SCM and BTM</h2>
   <p>Each domain asks one business question. See how each paradigm would answer it. Switch between the table and the card explorer.</p>
   <div class="tabs" role="tablist" aria-label="Domain example view">
     <button class="on" id="vTable" role="tab" aria-selected="true">Table view</button>
@@ -166,8 +171,8 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
 
 <section id="flow">
   <div class="eyebrow">5 &middot; BPMN-style process diagram</div>
-  <h2>One question, four journeys</h2>
-  <p>The business asks: <strong>"Why did our margin drop last quarter?"</strong> Press Play and watch the same question travel through each architecture. Tick the box to send it down the "No" branch at each gateway and see the rework or alternative path.</p>
+  <h2>One question, five journeys</h2>
+  <p>The business asks: <strong>"Why did our margin drop last quarter?"</strong> Press Play and watch the same question travel through each of the five architectures. Tick the box to send it down the "No" branch at each gateway and see the rework or alternative path.</p>
   <div class="legend" aria-label="Diagram legend">
     <span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="#e8f8d2" stroke="#397a27" stroke-width="2"/></svg>Start event</span>
     <span><svg width="34" height="22"><rect x="2" y="4" width="30" height="15" rx="4" fill="#fff" stroke="#54764e" stroke-width="2"/></svg>Task</span>
@@ -183,13 +188,13 @@ footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font
     <label><input type="checkbox" id="bNo"> Take the "No" branch at each gateway</label>
     <span class="fine" id="bStatus">Step 0</span>
   </div>
-  <div class="diagram"><svg id="bpmn" role="img" aria-label="BPMN-style diagram with four swim lanes: Data Warehouse, Data Lake, Data Mesh and Data Fabric, each showing how a business question is answered."></svg></div>
+  <div class="diagram"><svg id="bpmn" role="img" aria-label="BPMN-style diagram with five swim lanes: Data Warehouse, Data Lake, Data Lakehouse, Data Mesh and Data Fabric, each showing how a business question is answered."></svg></div>
   <div class="tablewrap" style="margin-top:12px"><table id="bCap" style="min-width:700px"></table></div>
-  <p class="fine">A simplified BPMN-style view (one pool, four lanes) for teaching. It is not a complete BPMN 2.0 model.</p>
+  <p class="fine">A simplified BPMN-style view (one pool, five lanes) for teaching. It is not a complete BPMN 2.0 model.</p>
 </section>
 
 </main>
-<footer>SuccessLabs Academy &middot; Applied Data Architecture &middot; Concept: modern data paradigms &middot; Synthetic and illustrative examples only. No real company data or live integrations.</footer>
+<footer>SuccessLabs Academy &middot; Applied Data Architecture &middot; Concept: modern data paradigms (warehouse, lake, lakehouse, mesh, fabric) &middot; Synthetic and illustrative examples only. No real company data or live integrations.</footer>
 
 <script>
 (function(){
@@ -203,6 +208,10 @@ var P=[
   story:"Everything flows in as it is, structured or not. You decide later what to drink, what to fish and where to sail.",
   line:"Raw, semi-structured and unstructured data lands at scale, ready for advanced analytics and machine learning.",
   best:"Machine learning, logs, text, images, sensor data, exploration.",watch:"Turns into a swamp without a catalog, quality rules and ownership."},
+ {k:"H",name:"Data Lakehouse",emoji:"\uD83C\uDFE1",pic:"The lakeside market",
+  story:"A market built right on the lake. The catch arrives raw and is sorted, labelled and checked on the same site, so you get lake freshness and shop-shelf trust without trucking it to a second building.",
+  line:"One platform that keeps cheap, flexible lake storage and adds warehouse-style structure: tables, transactions, quality rules and fast SQL.",
+  best:"Teams that need machine learning on raw data and trusted reporting, without running two platforms and two copies.",watch:"Needs discipline: clear layers, governance and the right table-format and engine skills. It does not fix ownership problems by itself."},
  {k:"M",name:"Data Mesh",emoji:"🍜",pic:"The food court",
   story:"Each stall cooks, owns and sells its own dish, but all stalls follow the same hygiene rules and accept the same payment.",
   line:"Business domains own, build and publish their data as products, under shared governance and standards.",
@@ -225,31 +234,37 @@ var D=[
  {n:"Human capital (HR)",q:"Who is leaving, why, and who has the skills we need?",
   W:"Monthly headcount, attrition and payroll-cost dashboard from cleaned HR and payroll data. One agreed meaning of 'headcount' for the board.",
   L:"Raw exit-interview text, survey comments, learning logs and badge swipes explored with machine learning to spot hidden attrition signals.",
+  H:"One platform holds raw survey text and learning logs beside curated headcount tables. The same data feeds the board dashboard and an attrition model, with no second copy.",
   M:"HR owns a 'Workforce' data product, Payroll owns 'Pay', Learning owns 'Skills'. Each is published with a clear contract.",
   F:"A recruiter asks 'who has skill X in region Y?'. The catalog finds it across HR, learning and recruiting systems, and salary is masked by policy."},
  {n:"Finance",q:"What is our true profit and cash position, and is anything suspicious?",
   W:"Month-end close and regulatory reporting from a reconciled ledger. P&L and balance sheet are audit-ready and identical for everyone.",
   L:"Five years of raw transactions, bank feeds and invoice images stored to train a fraud-detection model.",
+  H:"Raw transaction logs land beside curated ledger tables with transactional guarantees. Analysts query the curated layer with SQL while the fraud team trains models on the raw layer.",
   M:"Treasury, Payables, Receivables and Tax each publish their own data product, all using the same definition of 'revenue'.",
   F:"The CFO sees cash across subsidiaries on different systems through a live semantic view, with restricted entities protected by policy."},
  {n:"Customer experience (CRM)",q:"Who is likely to leave, and what should we offer next?",
   W:"Customer 360 KPIs such as churn rate, lifetime value and campaign return, from a clean, conformed customer table.",
   L:"Clickstream, call recordings, chat logs and social posts stored raw for sentiment and next-best-offer models.",
+  H:"Clickstream and call transcripts arrive raw, are refined into clean customer tables and serve both dashboards and next-best-offer models on one platform.",
   M:"Marketing owns 'Campaign Response', Service owns 'Cases and Satisfaction', Sales owns 'Pipeline'. All are published to a marketplace.",
   F:"A service agent sees one live customer view assembled from commerce, service and billing, without a giant new copy."},
  {n:"Procurement",q:"How much do we spend, with whom, and where is supplier risk?",
   W:"A spend cube by category, supplier and cost centre using one agreed category taxonomy, to track savings.",
   L:"Contract PDFs, supplier emails, market price feeds and ESG documents stored raw to mine risk and contract clauses.",
+  H:"Contract PDFs and supplier emails are stored raw, with extracted clauses and a governed spend table in the same platform, so risk mining and spend reports share one store.",
   M:"Sourcing owns 'Supplier Master', Payables owns 'Invoice and Payment', Legal owns 'Contract Terms'.",
   F:"A buyer opens a supplier and sees performance, contract, risk flag and open invoices from separate systems in one view."},
  {n:"Supply chain management",q:"Will the right goods arrive in the right place on time?",
   W:"On-time-in-full, inventory turns and forecast accuracy reported the same way for every plant from conformed order, shipment and stock data.",
   L:"IoT sensor streams, GPS, weather and port-delay feeds stored raw for predictive arrival time and demand models.",
+  H:"IoT sensor streams and shipment events land raw and are refined into agreed on-time-in-full and inventory tables. Plant KPIs and failure prediction use one copy.",
   M:"Plants, Logistics, Planning and Suppliers each publish products such as 'Stock Positions', 'Shipment Events' and 'Demand Plan'.",
   F:"A control tower shows stock in transit across ERP, warehouse and carrier systems in real time, with partner access governed by policy."},
  {n:"Business transformation (BTM)",q:"Are we delivering the benefits, and what breaks if we change this?",
   W:"A transformation scorecard of benefits realised, milestones and spend against plan, from programme office and finance data.",
   L:"Raw change-impact surveys, workshop notes, process-mining logs and adoption telemetry explored to find where people struggle.",
+  H:"Adoption telemetry and survey text sit raw beside a governed benefits-tracking table. The programme office reads the scorecard while analysts mine the raw signals.",
   M:"Each workstream owns 'Readiness' and 'Benefits' data products, and the programme office consumes them.",
   F:"Impact analysis ('what breaks if we retire application X?') runs across application inventory, process models and project tools linked by metadata."}
 ];
@@ -278,24 +293,24 @@ vT.onclick=function(){setView(true);};vC.onclick=function(){setView(false);};
 
 /* 3 compare */
 var R=[
- ["One-line idea",["Clean first, then store, for trusted reporting.","Store everything raw first, decide later.","Domains own data and publish it as products.","Connect data where it lives using metadata."]],
- ["Everyday picture",["The supermarket","The big lake","The food court","The smart switchboard"]],
- ["What goes in",["Structured, curated business data","Raw, semi-structured and unstructured data","Whatever each domain chooses to publish as a product","Any source, mostly left where it is"]],
- ["Structure",["Defined before loading (schema on write)","Applied when reading (schema on read)","Defined by each domain within shared standards","Described by metadata and a semantic layer"]],
- ["Who owns the data",["A central data team","Central platform team, often with data engineers","Business domain teams","Source owners, with a central policy layer"]],
- ["Main users",["Business analysts, finance, executives","Data scientists and engineers","Domain teams and their consumers","Anyone needing a joined-up view, self-service"]],
- ["Biggest strength",["Trust, consistency, speed of reports","Flexibility and low cost at scale","Scales ownership and removes the central bottleneck","Fast connection without mass copying; policy-driven"]],
- ["Biggest risk",["Slow to change; heavy up-front design","Becomes a swamp; weak quality","Inconsistency if standards are weak; needs mature teams","Depends on metadata quality; live queries can be slow"]],
- ["Governance style",["Centralised and strict","Needs a catalog and zones (raw, curated)","Federated: shared rules, local ownership","Automated, policy-based, enforced through metadata"]],
- ["Best-fit question","'Give me one audited number.'|'What patterns are hiding in all this raw data?'|'Why is my request stuck in the central queue?'|'Where is that data, and can I see it safely right now?'".split("|")],
- ["SAP lens (illustrative)",["A warehouse layer, such as BW/4HANA style modelling or a curated layer in a cloud data platform","A raw or object-store tier, such as a data lake service alongside the SAP landscape","Curated data products published with shared standards and contracts","A semantic and catalog layer with federation across SAP and non-SAP sources"]]
+ ["One-line idea",["Clean first, then store, for trusted reporting.","Store everything raw first, decide later.","One platform: lake storage with warehouse-style structure and reliability.","Domains own data and publish it as products.","Connect data where it lives using metadata."]],
+ ["Everyday picture",["The supermarket","The big lake","The lakeside market","The food court","The smart switchboard"]],
+ ["What goes in",["Structured, curated business data","Raw, semi-structured and unstructured data","Raw and curated data together, in layers (raw, refined, curated)","Whatever each domain chooses to publish as a product","Any source, mostly left where it is"]],
+ ["Structure",["Defined before loading (schema on write)","Applied when reading (schema on read)","Open table formats add schema, versions and transactions on top of lake files","Defined by each domain within shared standards","Described by metadata and a semantic layer"]],
+ ["Who owns the data",["A central data team","Central platform team, often with data engineers","Central platform team; ownership can be federated on top","Business domain teams","Source owners, with a central policy layer"]],
+ ["Main users",["Business analysts, finance, executives","Data scientists and engineers","Engineers, data scientists and analysts on the same data","Domain teams and their consumers","Anyone needing a joined-up view, self-service"]],
+ ["Biggest strength",["Trust, consistency, speed of reports","Flexibility and low cost at scale","No copying between lake and warehouse; BI and ML from one place","Scales ownership and removes the central bottleneck","Fast connection without mass copying; policy-driven"]],
+ ["Biggest risk",["Slow to change; heavy up-front design","Becomes a swamp; weak quality","Needs layering discipline and governance; can still become a swamp","Inconsistency if standards are weak; needs mature teams","Depends on metadata quality; live queries can be slow"]],
+ ["Governance style",["Centralised and strict","Needs a catalog and zones (raw, curated)","One catalog and access control across layers; quality checks promote data between layers","Federated: shared rules, local ownership","Automated, policy-based, enforced through metadata"]],
+ ["Best-fit question",["'Give me one audited number.'","'What patterns are hiding in all this raw data?'","'Can the same data serve my dashboard and my model?'","'Why is my request stuck in the central queue?'","'Where is that data, and can I see it safely right now?'"]],
+ ["SAP lens (illustrative)",["A warehouse layer, such as BW/4HANA style modelling or a curated layer in a cloud data platform","A raw or object-store tier, such as a data lake service alongside the SAP landscape","A lake-plus-warehouse platform with layered curated data, typically a cloud data platform alongside the SAP landscape","Curated data products published with shared standards and contracts","A semantic and catalog layer with federation across SAP and non-SAP sources"]]
 ];
-var BAR=[["Trust and consistency",[5,2,4,3]],["Flexibility for new data types",[2,5,4,4]],["Ease of getting started",[4,4,1,3]],["Team autonomy",[1,2,5,2]],["Live cross-system view",[2,1,3,5]]];
+var BAR=[["Trust and consistency",[5,2,4,4,3]],["Flexibility for new data types",[2,5,4,4,4]],["Ease of getting started",[4,4,3,1,3]],["Team autonomy",[1,2,2,5,2]],["Live cross-system view",[2,1,2,3,5]]];
 function bars(k,n){var s='<span class="bars '+k+'" role="img" aria-label="'+n+' out of 5">';for(var i=1;i<=5;i++)s+='<i class="'+(i<=n?"on":"")+'"></i>';return s+'</span>';}
 (function(){
  var h='<thead><tr><th>Dimension</th>'+P.map(function(p){return '<th class="h'+p.k+'">'+p.emoji+' '+p.name+'</th>';}).join("")+'</tr></thead><tbody>';
  R.forEach(function(r){h+='<tr><td>'+r[0]+'</td>'+r[1].map(function(c){return '<td>'+esc(c)+'</td>';}).join("")+'</tr>';});
- h+='<tr><td colspan="5" style="background:#eff8e4;font-weight:700">Indicative ratings (5 is strongest)</td></tr>';
+ h+='<tr><td colspan="6" style="background:#eff8e4;font-weight:700">Indicative ratings (5 is strongest)</td></tr>';
  BAR.forEach(function(b){h+='<tr><td>'+b[0]+'</td>'+P.map(function(p,i){return '<td>'+bars(p.k,b[1][i])+'</td>';}).join("")+'</tr>';});
  document.getElementById("cmp").innerHTML=h+'</tbody>';
 })();
@@ -305,43 +320,49 @@ var S=[
  {dom:"HR",sector:"Energy (OmniVerse Energy)",sit:"The board wants one audited headcount and safety-certification compliance figure every month. Today HR, Payroll and Contractor teams each report a different number.",
   opts:{W:[3,"Best fit. A governed warehouse agrees one definition of 'headcount', cleans and reconciles the sources and leaves an audit trail the board can trust."],
         L:[0,"Raw dumps will not settle whose number is right. Good for exploration, poor as the audited source."],
+        H:[2,"Workable if the curated layer has strict definitions, quality rules and audit trails, but a proven warehouse is the simpler, safer route for audited board numbers."],
         M:[1,"Domain-owned products help long term, but today the issue is conflicting definitions that need one agreed, reconciled answer."],
         F:[2,"Connecting the sources quickly helps, but a live federated view does not by itself reconcile and certify the number for audit."]},
   note:"Many companies start with a warehouse for board-level numbers, then add the others for different needs."},
  {dom:"Finance",sector:"Financials (OmniCapital)",sit:"The fraud team wants to train a model on five years of raw card transactions, device signals and call transcripts. Formats keep changing and nobody yet knows which fields matter.",
   opts:{W:[1,"Forcing everything into a fixed model first would drop signals you have not discovered yet and slow the experiment."],
         L:[3,"Best fit. Keep it raw and affordable at scale, explore, then curate what the model needs."],
+        H:[2,"A strong second choice: raw data and ML sit beside curated tables on one platform. For an early experiment with unknown fields, a plain lake is the simpler start."],
         M:[1,"Domain ownership is valuable, but the immediate need is bulk raw storage and experimentation."],
         F:[1,"A fabric can find and connect the data, but model training needs the volume stored and processed in one place."]},
   note:"Even in a lake, classify and protect sensitive fields early, or the lake becomes a swamp."},
  {dom:"CRM",sector:"Consumer Discretionary",sit:"Marketing, Service and E-commerce each have strong data teams. 'Customer' means three different things, and the central data team has a six-month backlog of requests.",
   opts:{W:[1,"A central warehouse brings consistency but keeps the bottleneck."],
         L:[0,"More raw data will not fix definitions or ownership."],
+        H:[1,"A lakehouse is a platform choice, not an ownership model. Domains could build on it, but it does not remove the central queue by itself."],
         M:[3,"Best fit. Each domain owns and publishes a data product, with shared definitions of 'customer', quality rules and security. The queue shrinks."],
         F:[2,"Helps people find and connect data across teams, but it does not fix ownership or the backlog by itself."]},
-  note:"Mesh is mostly an operating-model change. It fails without shared standards and capable domain teams."},
+  note:"Mesh is mostly an operating-model change. It fails without shared standards and capable domain teams. Domains often build their products on a lakehouse."},
  {dom:"Procurement",sector:"Materials",sit:"After a merger, buyers need one supplier view across five ERP systems and three contract repositories in different countries. Data residency rules stop you copying data into one place, and the deadline is ten weeks.",
   opts:{W:[1,"Centralising means copying data across borders, which the rules block, plus a long build."],
         L:[0,"Same copying problem, and no business-ready view at the end."],
+        H:[1,"Still means copying data from eight sources into one platform, which the residency rules block, and ten weeks is tight."],
         M:[2,"Strong long term, but re-organising ownership will not land in ten weeks."],
         F:[3,"Best fit. A metadata-driven layer connects sources where they live, applies access and residency policy and gives one view without a mass copy."]},
   note:"Fabric works best when metadata is good. Plan to invest in catalog and lineage quality."},
- {dom:"Supply chain",sector:"Industrials",sit:"Plant managers need identical weekly KPIs (on-time-in-full, inventory turns) across 40 plants. Data scientists also want raw sensor streams to predict machine failures.",
+ {dom:"Supply chain",sector:"Industrials",sit:"Plant managers need identical weekly KPIs (on-time-in-full, inventory turns) across 40 plants. Data scientists also want raw sensor streams to predict machine failures. The team is small.",
   opts:{W:[2,"Excellent for the KPIs, but it cannot flexibly hold raw sensor streams for the models."],
         L:[2,"Excellent for sensors, but KPIs everyone trusts need curation and agreed definitions."],
+        H:[3,"Best fit. One platform keeps raw sensor streams for data science and publishes curated, agreed KPI tables for plant managers, from one copy of the data and one team to run."],
+        B:[2,"Also works: a lake feeding a separate warehouse. But two platforms mean two copies, two pipelines and more to govern for a small team."],
         M:[1,"Could work eventually, but neither need is mainly about ownership."],
-        F:[1,"Connecting is useful, but neither need is mainly about connection."],
-        H:[3,"Best fit. Land raw sensor and event data in the lake for data science, and publish curated, agreed KPIs into the warehouse. Each does what it is good at."]},
-  note:"Real architectures combine patterns. The skill is fit per need, not picking a winner."},
+        F:[1,"Connecting is useful, but neither need is mainly about connection."]},
+  note:"The lakehouse and the two-platform answer both meet the dual need. The lakehouse does it with one platform and one copy. Real architectures combine patterns."},
  {dom:"Business transformation",sector:"Real Estate (OmniSpace)",sit:"The transformation office needs impact analysis ('what breaks if we retire this application?') across application inventory, process models, project plans and vendor contracts held in different tools, with no budget to rebuild any of them.",
   opts:{W:[1,"A warehouse would copy and re-model tools that already work, spending budget you do not have."],
         L:[0,"Piling files together does not create the relationships impact analysis needs."],
+        H:[1,"Impact analysis is about relationships across tools. Copying everything into one platform spends budget you do not have and still needs the links built."],
         M:[1,"Helpful later, but it needs ownership changes and time the programme does not have."],
         F:[3,"Best fit. Link the tools through shared metadata and relationships, so impact questions run across them without rebuilding anything."]},
   note:"Impact analysis is a relationships problem. Metadata that links things is the key ingredient."}
 ];
-var NAMES={W:"Data Warehouse",L:"Data Lake",M:"Data Mesh",F:"Data Fabric",H:"Lake feeding a Warehouse (use both)"};
-var SUB={W:"Clean first, then store",L:"Store raw, decide later",M:"Domains own data products",F:"Connect where data lives",H:"Raw in the lake, curated KPIs in the warehouse"};
+var NAMES={W:"Data Warehouse",L:"Data Lake",H:"Data Lakehouse",M:"Data Mesh",F:"Data Fabric",B:"Lake feeding a Warehouse (two platforms)"};
+var SUB={W:"Clean first, then store",L:"Store raw, decide later",H:"One platform: lake flexibility, warehouse structure",M:"Domains own data products",F:"Connect where data lives",B:"Raw in the lake, curated KPIs in a warehouse"};
 var qi=0,score=0,answered=false,log=[];
 function rank(s){return s>=16?"Star":s>=11?"Pro":"Starter";}
 function sb(){
@@ -383,6 +404,7 @@ renderQ();
 var LANES=[
  {k:"W",name:"Data Warehouse",col:"#2d6cb5",tint:"#e6f0fb"},
  {k:"L",name:"Data Lake",col:"#13817a",tint:"#e0f5f3"},
+ {k:"H",name:"Data Lakehouse",col:"#5b4bb7",tint:"#ece9fa"},
  {k:"M",name:"Data Mesh",col:"#a86308",tint:"#fcf0dc"},
  {k:"F",name:"Data Fabric",col:"#b83273",tint:"#fbe6f0"}
 ];
@@ -402,31 +424,39 @@ var N={
  l5:{l:1,c:4,t:"task",o:1,s:"Query curated|zone",d:"Yes: analysts query the prepared tables.",who:"Analyst"},
  l7:{l:1,c:5,t:"task",s:"Share insight|or model",d:"Findings or a trained model are shared with the business.",who:"Data scientist or analyst"},
  l6:{l:1,c:6,t:"end",s:"Insight|delivered",d:"The business gets an insight, possibly with more uncertainty.",who:"Business user"},
- m0:{l:2,c:0,t:"start",s:"Question|asked",d:"The margin question arrives.",who:"Business user"},
- m1:{l:2,c:1,t:"task",s:"Route to the|owning domain",d:"The question goes to the domain that owns the data, such as Sales Operations.",who:"Domain owner"},
- m2:{l:2,c:2,t:"task",s:"Domain builds|data product",d:"The domain team packages its data with a clear contract and documentation.",who:"Domain team"},
- m3:{l:2,c:3,t:"gate",s:"Meets shared|standards?",d:"Checks: quality, security, naming and interoperability rules.",who:"Federated governance"},
- m4:{l:2,c:4,t:"task",s:"Publish to data|marketplace",d:"The product is listed so anyone can find it.",who:"Domain team"},
- m5:{l:2,c:5,t:"task",s:"Consumer finds|and subscribes",d:"The finance analyst discovers the product and gets access.",who:"Consumer"},
- m6:{l:2,c:6,t:"end",s:"Answer from|data product",d:"The answer comes straight from the domain's data product.",who:"Business user"},
- f0:{l:3,c:0,t:"start",s:"Question|asked",d:"The margin question arrives.",who:"Business user"},
- f1:{l:3,c:1,t:"task",s:"Ask through the|semantic layer",d:"The user asks in business terms, not system names.",who:"Business user"},
- f2:{l:3,c:2,t:"task",s:"Catalog finds|the sources",d:"Metadata knows where the data lives, on-premises or in the cloud.",who:"Fabric layer"},
- f3:{l:3,c:3,t:"gate",s:"Policy allows|access?",d:"Rules check who may see which data.",who:"Policy engine"},
- fm:{l:3,c:4,t:"task",o:1.3,s:"Mask or request|approval",d:"No: sensitive fields are masked or approval is requested.",who:"Policy engine"},
- f4:{l:3,c:4,t:"task",o:-0.0,s:"Connect to live|data (federate)",d:"The query reaches the data where it is, with no big copy.",who:"Fabric layer"},
- f5:{l:3,c:5,t:"task",s:"Unified view|returned",d:"One joined-up result comes back to the user.",who:"Fabric layer"},
- f6:{l:3,c:6,t:"end",s:"Answer,|no big copy",d:"The business gets a live answer without a mass copy of data.",who:"Business user"}
+ h0:{l:2,c:0,t:"start",s:"Question|asked",d:"The same margin question arrives.",who:"Business user"},
+ h1:{l:2,c:1,t:"task",s:"Ingest raw data|as it arrives",d:"Files, logs, events and tables are copied in as they are, batch or streaming.",who:"Data engineers"},
+ h2:{l:2,c:2,t:"task",s:"Land in raw|layer (bronze)",d:"Open table files keep every version of the raw data on cheap storage.",who:"Platform team"},
+ h3:{l:2,c:3,t:"task",s:"Refine and add|structure (silver, gold)",d:"Data is cleaned, validated and shaped into governed tables with transactions on the same platform.",who:"Data engineers"},
+ h4:{l:2,c:4,t:"gate",s:"Quality|checks pass?",d:"Automated checks decide whether data may be promoted to the curated layer.",who:"Data quality rules"},
+ h5:{l:2,c:5,t:"task",s:"Serve BI and ML|from one copy",d:"Analysts run SQL and data scientists train models on the same curated tables.",who:"Analysts and data scientists"},
+ h6:{l:2,c:6,t:"end",s:"Answer,|one platform",d:"The business gets a trusted answer, and the raw data stays available for deeper analysis.",who:"Business user"},
+ m0:{l:3,c:0,t:"start",s:"Question|asked",d:"The margin question arrives.",who:"Business user"},
+ m1:{l:3,c:1,t:"task",s:"Route to the|owning domain",d:"The question goes to the domain that owns the data, such as Sales Operations.",who:"Domain owner"},
+ m2:{l:3,c:2,t:"task",s:"Domain builds|data product",d:"The domain team packages its data with a clear contract and documentation.",who:"Domain team"},
+ m3:{l:3,c:3,t:"gate",s:"Meets shared|standards?",d:"Checks: quality, security, naming and interoperability rules.",who:"Federated governance"},
+ m4:{l:3,c:4,t:"task",s:"Publish to data|marketplace",d:"The product is listed so anyone can find it.",who:"Domain team"},
+ m5:{l:3,c:5,t:"task",s:"Consumer finds|and subscribes",d:"The finance analyst discovers the product and gets access.",who:"Consumer"},
+ m6:{l:3,c:6,t:"end",s:"Answer from|data product",d:"The answer comes straight from the domain's data product.",who:"Business user"},
+ f0:{l:4,c:0,t:"start",s:"Question|asked",d:"The margin question arrives.",who:"Business user"},
+ f1:{l:4,c:1,t:"task",s:"Ask through the|semantic layer",d:"The user asks in business terms, not system names.",who:"Business user"},
+ f2:{l:4,c:2,t:"task",s:"Catalog finds|the sources",d:"Metadata knows where the data lives, on-premises or in the cloud.",who:"Fabric layer"},
+ f3:{l:4,c:3,t:"gate",s:"Policy allows|access?",d:"Rules check who may see which data.",who:"Policy engine"},
+ fm:{l:4,c:4,t:"task",o:1.3,s:"Mask or request|approval",d:"No: sensitive fields are masked or approval is requested.",who:"Policy engine"},
+ f4:{l:4,c:4,t:"task",o:-0.0,s:"Connect to live|data (federate)",d:"The query reaches the data where it is, with no big copy.",who:"Fabric layer"},
+ f5:{l:4,c:5,t:"task",s:"Unified view|returned",d:"One joined-up result comes back to the user.",who:"Fabric layer"},
+ f6:{l:4,c:6,t:"end",s:"Answer,|no big copy",d:"The business gets a live answer without a mass copy of data.",who:"Business user"}
 };
 var E=[
  ["w0","w1"],["w1","w2"],["w2","w3"],["w3","w4"],["w4","w5","Yes","h"],["w5","w6"],["w4","w2","No: fix and reload","loop",1],
  ["l0","l1"],["l1","l2"],["l2","l3"],["l3","l4","No","ur"],["l3","l5","Yes","dr"],["l4","l7"],["l5","l7"],["l7","l6"],
+ ["h0","h1"],["h1","h2"],["h2","h3"],["h3","h4"],["h4","h5","Yes","h"],["h5","h6"],["h4","h3","No: fix and re-run","loop",1],
  ["m0","m1"],["m1","m2"],["m2","m3"],["m3","m4","Yes","h"],["m4","m5"],["m5","m6"],["m3","m2","No: fix the contract","loop",1],
  ["f0","f1"],["f1","f2"],["f2","f3"],["f3","f4","Yes","h"],["f3","fm","No","dr",1],["fm","f4","","up",1],["f4","f5"],["f5","f6"]
 ];
 var PATH={
- yes:{W:["w0","w1","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l5","l7","l6"],M:["m0","m1","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","f4","f5","f6"]},
- no:{W:["w0","w1","w2","w3","w4","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l4","l7","l6"],M:["m0","m1","m2","m3","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","fm","f4","f5","f6"]}
+ yes:{W:["w0","w1","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l5","l7","l6"],M:["m0","m1","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","f4","f5","f6"],H:["h0","h1","h2","h3","h4","h5","h6"]},
+ no:{W:["w0","w1","w2","w3","w4","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l4","l7","l6"],M:["m0","m1","m2","m3","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","fm","f4","f5","f6"],H:["h0","h1","h2","h3","h4","h3","h4","h5","h6"]}
 };
 var CX0=200,CXS=155,LH=160,LW=1240,TOP=8,NOFF=38;
 function px(id){return CX0+N[id].c*CXS;}
@@ -503,7 +533,7 @@ function draw(){
  });
  document.getElementById("bCap").innerHTML=rows+'</tbody>';
  var done=step>=maxLen()-1;
- document.getElementById("bStatus").textContent=done?"Finished: all four lanes delivered an answer":"Step "+(step+1)+" of "+maxLen();
+ document.getElementById("bStatus").textContent=done?"Finished: all five lanes delivered an answer":"Step "+(step+1)+" of "+maxLen();
  document.getElementById("bStep").disabled=done;
  if(done&&timer){clearInterval(timer);timer=null;document.getElementById("bPlay").innerHTML="&#9654; Play again";}
 }

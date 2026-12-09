@@ -34,6 +34,6 @@ Use CSV, SQLite/DuckDB and Python first. Adopt PostgreSQL when collaboration and
 - [Simulation engine](app.js)
 - [Existing Syniti go/no-go](Advanced%20Data%20Migration%20and%20Management%20by%20Syniti/go-no-go/index.html)
 - [Existing SAP data learning](learning/sap-successfactors/master-vs-transactional-data.md)
-- [Warehouse, Lake, Mesh and Fabric made simple](learning/data-paradigms/index.html): plain-language explainers, six-domain examples, comparison table, Data Architect Quest game and a BPMN-style flow simulation ([live page](https://nbnayak88.github.io/successlabs-data-architecture/learning/data-paradigms/))
+- [Warehouse, Lake, Lakehouse, Mesh and Fabric made simple](learning/data-paradigms/index.html): plain-language explainers, six-domain examples, comparison table, Data Architect Quest game and a BPMN-style flow simulation ([live page](https://nbnayak88.github.io/successlabs-data-architecture/learning/data-paradigms/))
 
 The BPMN diagrams are illustrative single-pool models. Human reviewers select approve/rework; no calls to production systems are made. Vendor icons may require network access and platform text remains visible. 

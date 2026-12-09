@@ -26,6 +26,6 @@ Seeded from [Architecture Center Atlas](https://github.com/nbnayak88/architectur
 
 ## Data Architecture 84 — Applied learning accelerator
 
-[Open the interactive GitHub Pages lab](https://nbnayak88.github.io/successlabs-data-architecture/) · [Learning roadmap](LEARNING-ROADMAP.md) · [84 canonical streams](catalog.json) · [Warehouse, Lake, Mesh and Fabric lab](https://nbnayak88.github.io/successlabs-data-architecture/learning/data-paradigms/)
+[Open the interactive GitHub Pages lab](https://nbnayak88.github.io/successlabs-data-architecture/) · [Learning roadmap](LEARNING-ROADMAP.md) · [84 canonical streams](catalog.json) · [Warehouse, Lake, Lakehouse, Mesh and Fabric lab](https://nbnayak88.github.io/successlabs-data-architecture/learning/data-paradigms/)
 
 13-topic executive discovery sprint, Learner 360 data quality experiment, Founder Intelligence simulation, nine animated BPMN scenarios, and a configurable blueprint explorer across seven Agentic series. All records are synthetic; official Coursera certification requirements are separate.
