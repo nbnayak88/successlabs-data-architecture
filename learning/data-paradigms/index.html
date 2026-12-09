@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse, Lake, Mesh and Fabric made simple | SuccessLabs Data Architecture</title>
+<meta name="description" content="Four modern data architecture paradigms explained simply, with examples across HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, a comparison table, a game-style quest and a BPMN-style flow simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#193d1f;--muted:#4b6350;--line:#cfdfc7;--soft:#f5ffe4;--green:#397a27;
+--w:#2d6cb5;--wt:#e6f0fb;--l:#13817a;--lt:#e0f5f3;--m:#a86308;--mt:#fcf0dc;--f:#b83273;--ft:#fbe6f0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.7 Comfortaa,system-ui,sans-serif;color:var(--ink);background:#f7faf4}
+h1,h2,h3,h4,p,td,th,button,select,label,text,summary{font-family:Comfortaa,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#f5ffe4,#d9efc8);border-bottom:1px solid var(--line)}
+.head{max-width:1400px;margin:auto;padding:10px 3vw;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.head strong{font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{font-size:12px;color:#235d25;font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{max-width:1400px;margin:auto;padding:22px 3vw 40px}
+section{scroll-margin-top:90px;margin-bottom:26px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 6px 24px #25492509}
+.hero{background:linear-gradient(120deg,#f5ffe4,#e1f6cc)}
+h1{font-size:clamp(24px,3.6vw,40px);line-height:1.25;margin:4px 0 10px}
+h2{font-size:clamp(20px,2.6vw,28px);line-height:1.3;margin:4px 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+p{margin:6px 0 12px}
+.note{background:#f5f9ee;border-left:4px solid #91b66a;padding:12px 14px;border-radius:6px;font-size:13px;margin:12px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;border-top-width:6px}
+.card .emoji{font-size:30px;line-height:1}
+.card .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin:4px 0 8px}
+.card dl{margin:8px 0 0;font-size:12.5px}
+.card dt{font-weight:700;margin-top:7px}
+.card dd{margin:0}
+.W{border-top-color:var(--w)}.W .tag,.bW{background:var(--wt);color:var(--w)}
+.L{border-top-color:var(--l)}.L .tag,.bL{background:var(--lt);color:var(--l)}
+.M{border-top-color:var(--m)}.M .tag,.bM{background:var(--mt);color:var(--m)}
+.F{border-top-color:var(--f)}.F .tag,.bF{background:var(--ft);color:var(--f)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{border:1px solid #9ebc8a;color:var(--ink);background:#f4fce8;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;min-height:40px}
+button:hover{background:#e8f8d2}
+button.on{background:linear-gradient(120deg,#d9f99d,#b1e18e);border-color:#7fac62}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6d9e37;outline-offset:2px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px;text-align:left;font-size:12.5px}
+th,td{padding:10px 12px;border-bottom:1px solid #e0e9da;vertical-align:top}
+th{background:#eff8e4;font-size:12px;position:sticky;top:0}
+td:first-child,th:first-child{background:#f7fcef;font-weight:700;min-width:130px}
+th.hW{background:var(--wt);color:var(--w)}th.hL{background:var(--lt);color:var(--l)}th.hM{background:var(--mt);color:var(--m)}th.hF{background:var(--ft);color:var(--f)}
+.bars{display:inline-flex;gap:3px;vertical-align:middle}
+.bars i{width:16px;height:9px;border-radius:3px;background:#dfe8d9;display:block}
+.bars.W i.on{background:var(--w)}.bars.L i.on{background:var(--l)}.bars.M i.on{background:var(--m)}.bars.F i.on{background:var(--f)}
+.dcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcard{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.dcard.W{background:var(--wt)}.dcard.L{background:var(--lt)}.dcard.M{background:var(--mt)}.dcard.F{background:var(--ft)}
+.dcard h4{margin:0 0 4px;font-size:14px}
+.q{background:#fff6dc;border:1px solid #eacb81;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:700}
+.quest{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel{background:#fbfdf8;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;font-weight:600;line-height:1.5}
+.opt small{display:block;font-weight:400;color:var(--muted)}
+.opt.best{border-color:#4c912f;background:#e8f8d2}
+.opt.picked{outline:3px solid #6d9e37}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:#f0f8e7;font-size:13px}
+.meter{height:12px;background:#dfe8d9;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fbf4d,#397a27);transition:width .5s}
+.stat{font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.diagram{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.diagram svg{display:block;min-width:1240px;width:100%;height:auto}
+.node text,.lane text,.elabel{font-family:Comfortaa,system-ui,sans-serif;fill:#193d1f}
+.node.active rect,.node.active circle,.node.active polygon{stroke-width:4;filter:drop-shadow(0 0 5px #a8d76b)}
+.node.done rect,.node.done polygon{fill-opacity:.85}
+.edge{fill:none;stroke:#54764e;stroke-width:1.8}
+.edge.rework{stroke:#b83273;stroke-dasharray:5 3}
+.edge.visited{stroke-width:4;stroke:#4c912f}
+.edge.rework.visited{stroke:#b83273}
+.tok{transition:transform .8s ease;pointer-events:none}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ctl label{display:flex;gap:7px;align-items:center;font-weight:700;font-size:12px}
+.ctl input{accent-color:var(--green);width:18px;height:18px}
+footer{text-align:center;padding:16px;background:#e6f4d9;color:var(--muted);font-size:12px}
+.fine{font-size:12px;color:var(--muted)}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.quest{grid-template-columns:1fr}.dcards{grid-template-columns:1fr}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}section{padding:16px}header{position:static}}
+@media print{header{position:static}.ctl,.tabs{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <strong>SuccessLabs Academy &middot; Applied Data Architecture</strong>
+    <nav aria-label="Page sections">
+      <a href="#simple">1 Explained simply</a>
+      <a href="#domains">2 Six domains</a>
+      <a href="#compare">3 Comparison</a>
+      <a href="#quest">4 Quest game</a>
+      <a href="#flow">5 BPMN flow</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero" id="top">
+  <div class="eyebrow">Modern data paradigms &middot; Product-agnostic &middot; Synthetic, illustrative examples</div>
+  <h1>Data Warehouse, Data Lake, Data Mesh and Data Fabric, made simple</h1>
+  <p>Four ways to organise data in a company. Learn each with an everyday picture, see it at work in HR, Finance, CRM, Procurement, Supply Chain and Business Transformation, compare them in a table, play a decision quest, then watch the same business question travel through all four in a BPMN-style flow.</p>
+  <div class="note"><strong>The one idea to remember:</strong> Warehouse and Lake are about <em>where and how data is stored</em>. Mesh is about <em>who owns it</em>. Fabric is about <em>how it is connected</em>. They are not rivals, and real companies mix them.</div>
+</section>
+
+<section id="simple">
+  <div class="eyebrow">1 &middot; Explained simply</div>
+  <h2>Four pictures, four ideas</h2>
+  <div class="grid4" id="simpleCards"></div>
+</section>
+
+<section id="domains">
+  <div class="eyebrow">2 &middot; Examples across the six business domains</div>
+  <h2>The same four ideas in HR, Finance, CRM, Procurement, SCM and BTM</h2>
+  <p>Each domain asks one business question. See how each paradigm would answer it. Switch between the table and the card explorer.</p>
+  <div class="tabs" role="tablist" aria-label="Domain example view">
+    <button class="on" id="vTable" role="tab" aria-selected="true">Table view</button>
+    <button id="vCards" role="tab" aria-selected="false">Card explorer</button>
+  </div>
+  <div id="domTable" class="tablewrap"></div>
+  <div id="domCards" hidden>
+    <div class="tabs" id="domTabs" aria-label="Choose a domain"></div>
+    <div class="q" id="domQ"></div>
+    <div class="dcards" id="domGrid"></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="eyebrow">3 &middot; Comparison table</div>
+  <h2>Side by side</h2>
+  <div class="tablewrap"><table id="cmp"></table></div>
+  <p class="fine">Ratings are an indicative teaching view, not benchmarks. The SAP lens row shows typical places these ideas show up in an SAP landscape; check against your own landscape and product versions.</p>
+</section>
+
+<section id="quest">
+  <div class="eyebrow">4 &middot; Game-style simulation</div>
+  <h2>Data Architect Quest: pick the right paradigm</h2>
+  <p>Six rounds, one per business domain, each set in a different sector. Read the situation and choose the best-fit approach. Score 3 for the best fit, 2 for a good fit, 1 for a weak fit, 0 for a poor fit. Max 18.</p>
+  <div class="quest">
+    <div class="panel" id="qPanel" aria-live="polite"></div>
+    <div class="panel">
+      <h3>Your scoreboard</h3>
+      <div class="stat">Round <strong id="sRound">1</strong> of 6 &middot; Score <strong id="sScore">0</strong> / 18</div>
+      <div class="meter" aria-hidden="true"><i id="sBar"></i></div>
+      <div class="stat" id="sRank">Rank: Starter</div>
+      <h3 style="margin-top:14px">Rank ladder</h3>
+      <div class="fine">Starter: 0 to 10<br>Pro: 11 to 15<br>Star: 16 to 18</div>
+      <h3 style="margin-top:14px">Your picks</h3>
+      <ol id="sLog" class="fine" style="padding-left:18px;margin:4px 0"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="eyebrow">5 &middot; BPMN-style process diagram</div>
+  <h2>One question, four journeys</h2>
+  <p>The business asks: <strong>"Why did our margin drop last quarter?"</strong> Press Play and watch the same question travel through each architecture. Tick the box to send it down the "No" branch at each gateway and see the rework or alternative path.</p>
+  <div class="legend" aria-label="Diagram legend">
+    <span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="#e8f8d2" stroke="#397a27" stroke-width="2"/></svg>Start event</span>
+    <span><svg width="34" height="22"><rect x="2" y="4" width="30" height="15" rx="4" fill="#fff" stroke="#54764e" stroke-width="2"/></svg>Task</span>
+    <span><svg width="26" height="26"><polygon points="13,2 24,13 13,24 2,13" fill="#fff6dc" stroke="#a86308" stroke-width="2"/></svg>Exclusive gateway (decision)</span>
+    <span><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="#fff" stroke="#193d1f" stroke-width="4"/></svg>End event</span>
+    <span><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="#54764e" stroke-width="2"/></svg>Sequence flow</span>
+    <span><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="#b83273" stroke-width="2" stroke-dasharray="5 3"/></svg>Rework or alternative flow</span>
+  </div>
+  <div class="ctl">
+    <button id="bPlay" class="on">&#9654; Play</button>
+    <button id="bStep">Step</button>
+    <button id="bReset">Reset</button>
+    <label><input type="checkbox" id="bNo"> Take the "No" branch at each gateway</label>
+    <span class="fine" id="bStatus">Step 0</span>
+  </div>
+  <div class="diagram"><svg id="bpmn" role="img" aria-label="BPMN-style diagram with four swim lanes: Data Warehouse, Data Lake, Data Mesh and Data Fabric, each showing how a business question is answered."></svg></div>
+  <div class="tablewrap" style="margin-top:12px"><table id="bCap" style="min-width:700px"></table></div>
+  <p class="fine">A simplified BPMN-style view (one pool, four lanes) for teaching. It is not a complete BPMN 2.0 model.</p>
+</section>
+
+</main>
+<footer>SuccessLabs Academy &middot; Applied Data Architecture &middot; Concept: modern data paradigms &middot; Synthetic and illustrative examples only. No real company data or live integrations.</footer>
+
+<script>
+(function(){
+"use strict";
+var P=[
+ {k:"W",name:"Data Warehouse",emoji:"🏬",pic:"The supermarket",
+  story:"Goods are cleaned, packed, labelled and put on shelves before you shop, so you can trust what you pick up.",
+  line:"Data is cleaned and organised before it is stored, so reports are fast and trusted.",
+  best:"Financial reporting, KPI dashboards, historical analysis.",watch:"Slow to change. Needs design and agreement up front."},
+ {k:"L",name:"Data Lake",emoji:"🌊",pic:"The big lake",
+  story:"Everything flows in as it is, structured or not. You decide later what to drink, what to fish and where to sail.",
+  line:"Raw, semi-structured and unstructured data lands at scale, ready for advanced analytics and machine learning.",
+  best:"Machine learning, logs, text, images, sensor data, exploration.",watch:"Turns into a swamp without a catalog, quality rules and ownership."},
+ {k:"M",name:"Data Mesh",emoji:"🍜",pic:"The food court",
+  story:"Each stall cooks, owns and sells its own dish, but all stalls follow the same hygiene rules and accept the same payment.",
+  line:"Business domains own, build and publish their data as products, under shared governance and standards.",
+  best:"Large organisations where one central data team has become the bottleneck.",watch:"Needs capable domain teams and strong shared standards. It is as much an operating model as technology."},
+ {k:"F",name:"Data Fabric",emoji:"🕸️",pic:"The smart switchboard",
+  story:"It does not move everything into one place. It knows where everything is and connects you safely, using rules.",
+  line:"A metadata-driven layer connects data, tools and environments, on-premises and cloud, for real-time visibility, self-service and policy-based governance.",
+  best:"Data spread across clouds and systems, fast self-service, policy control.",watch:"Only as good as its metadata. Live queries across systems can be slow."}
+];
+var K={W:0,L:1,M:2,F:3};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* 1 simple cards */
+document.getElementById("simpleCards").innerHTML=P.map(function(p){
+ return '<article class="card '+p.k+'"><div class="emoji" aria-hidden="true">'+p.emoji+'</div><h3>'+p.name+'</h3><span class="tag">'+p.pic+'</span><p>'+esc(p.story)+'</p><dl><dt>In one line</dt><dd>'+esc(p.line)+'</dd><dt>Best for</dt><dd>'+esc(p.best)+'</dd><dt>Watch out</dt><dd>'+esc(p.watch)+'</dd></dl></article>';
+}).join("");
+
+/* 2 domains */
+var D=[
+ {n:"Human capital (HR)",q:"Who is leaving, why, and who has the skills we need?",
+  W:"Monthly headcount, attrition and payroll-cost dashboard from cleaned HR and payroll data. One agreed meaning of 'headcount' for the board.",
+  L:"Raw exit-interview text, survey comments, learning logs and badge swipes explored with machine learning to spot hidden attrition signals.",
+  M:"HR owns a 'Workforce' data product, Payroll owns 'Pay', Learning owns 'Skills'. Each is published with a clear contract.",
+  F:"A recruiter asks 'who has skill X in region Y?'. The catalog finds it across HR, learning and recruiting systems, and salary is masked by policy."},
+ {n:"Finance",q:"What is our true profit and cash position, and is anything suspicious?",
+  W:"Month-end close and regulatory reporting from a reconciled ledger. P&L and balance sheet are audit-ready and identical for everyone.",
+  L:"Five years of raw transactions, bank feeds and invoice images stored to train a fraud-detection model.",
+  M:"Treasury, Payables, Receivables and Tax each publish their own data product, all using the same definition of 'revenue'.",
+  F:"The CFO sees cash across subsidiaries on different systems through a live semantic view, with restricted entities protected by policy."},
+ {n:"Customer experience (CRM)",q:"Who is likely to leave, and what should we offer next?",
+  W:"Customer 360 KPIs such as churn rate, lifetime value and campaign return, from a clean, conformed customer table.",
+  L:"Clickstream, call recordings, chat logs and social posts stored raw for sentiment and next-best-offer models.",
+  M:"Marketing owns 'Campaign Response', Service owns 'Cases and Satisfaction', Sales owns 'Pipeline'. All are published to a marketplace.",
+  F:"A service agent sees one live customer view assembled from commerce, service and billing, without a giant new copy."},
+ {n:"Procurement",q:"How much do we spend, with whom, and where is supplier risk?",
+  W:"A spend cube by category, supplier and cost centre using one agreed category taxonomy, to track savings.",
+  L:"Contract PDFs, supplier emails, market price feeds and ESG documents stored raw to mine risk and contract clauses.",
+  M:"Sourcing owns 'Supplier Master', Payables owns 'Invoice and Payment', Legal owns 'Contract Terms'.",
+  F:"A buyer opens a supplier and sees performance, contract, risk flag and open invoices from separate systems in one view."},
+ {n:"Supply chain management",q:"Will the right goods arrive in the right place on time?",
+  W:"On-time-in-full, inventory turns and forecast accuracy reported the same way for every plant from conformed order, shipment and stock data.",
+  L:"IoT sensor streams, GPS, weather and port-delay feeds stored raw for predictive arrival time and demand models.",
+  M:"Plants, Logistics, Planning and Suppliers each publish products such as 'Stock Positions', 'Shipment Events' and 'Demand Plan'.",
+  F:"A control tower shows stock in transit across ERP, warehouse and carrier systems in real time, with partner access governed by policy."},
+ {n:"Business transformation (BTM)",q:"Are we delivering the benefits, and what breaks if we change this?",
+  W:"A transformation scorecard of benefits realised, milestones and spend against plan, from programme office and finance data.",
+  L:"Raw change-impact surveys, workshop notes, process-mining logs and adoption telemetry explored to find where people struggle.",
+  M:"Each workstream owns 'Readiness' and 'Benefits' data products, and the programme office consumes them.",
+  F:"Impact analysis ('what breaks if we retire application X?') runs across application inventory, process models and project tools linked by metadata."}
+];
+function renderTable(){
+ var h='<table><thead><tr><th>Domain and business question</th>'+P.map(function(p){return '<th class="h'+p.k+'">'+p.emoji+' '+p.name+'<br><span style="font-weight:400">'+p.pic+'</span></th>';}).join("")+'</tr></thead><tbody>';
+ D.forEach(function(d){h+='<tr><td>'+d.n+'<br><span style="font-weight:400;color:#4b6350">'+esc(d.q)+'</span></td>'+P.map(function(p){return '<td>'+esc(d[p.k])+'</td>';}).join("")+'</tr>';});
+ document.getElementById("domTable").innerHTML=h+'</tbody></table>';
+}
+renderTable();
+var domSel=0;
+function renderCards(){
+ var tabs=document.getElementById("domTabs");
+ tabs.innerHTML=D.map(function(d,i){return '<button data-i="'+i+'" class="'+(i===domSel?"on":"")+'">'+d.n.replace(/ \(.*\)/,"")+'</button>';}).join("");
+ Array.prototype.forEach.call(tabs.children,function(b){b.onclick=function(){domSel=+b.getAttribute("data-i");renderCards();};});
+ var d=D[domSel];
+ document.getElementById("domQ").textContent="Business question: "+d.q;
+ document.getElementById("domGrid").innerHTML=P.map(function(p){return '<div class="dcard '+p.k+'"><h4>'+p.emoji+' '+p.name+'</h4><div>'+esc(d[p.k])+'</div></div>';}).join("");
+}
+renderCards();
+var vT=document.getElementById("vTable"),vC=document.getElementById("vCards");
+function setView(t){
+ document.getElementById("domTable").hidden=!t;document.getElementById("domCards").hidden=t;
+ vT.className=t?"on":"";vC.className=t?"":"on";vT.setAttribute("aria-selected",t);vC.setAttribute("aria-selected",!t);
+}
+vT.onclick=function(){setView(true);};vC.onclick=function(){setView(false);};
+
+/* 3 compare */
+var R=[
+ ["One-line idea",["Clean first, then store, for trusted reporting.","Store everything raw first, decide later.","Domains own data and publish it as products.","Connect data where it lives using metadata."]],
+ ["Everyday picture",["The supermarket","The big lake","The food court","The smart switchboard"]],
+ ["What goes in",["Structured, curated business data","Raw, semi-structured and unstructured data","Whatever each domain chooses to publish as a product","Any source, mostly left where it is"]],
+ ["Structure",["Defined before loading (schema on write)","Applied when reading (schema on read)","Defined by each domain within shared standards","Described by metadata and a semantic layer"]],
+ ["Who owns the data",["A central data team","Central platform team, often with data engineers","Business domain teams","Source owners, with a central policy layer"]],
+ ["Main users",["Business analysts, finance, executives","Data scientists and engineers","Domain teams and their consumers","Anyone needing a joined-up view, self-service"]],
+ ["Biggest strength",["Trust, consistency, speed of reports","Flexibility and low cost at scale","Scales ownership and removes the central bottleneck","Fast connection without mass copying; policy-driven"]],
+ ["Biggest risk",["Slow to change; heavy up-front design","Becomes a swamp; weak quality","Inconsistency if standards are weak; needs mature teams","Depends on metadata quality; live queries can be slow"]],
+ ["Governance style",["Centralised and strict","Needs a catalog and zones (raw, curated)","Federated: shared rules, local ownership","Automated, policy-based, enforced through metadata"]],
+ ["Best-fit question","'Give me one audited number.'|'What patterns are hiding in all this raw data?'|'Why is my request stuck in the central queue?'|'Where is that data, and can I see it safely right now?'".split("|")],
+ ["SAP lens (illustrative)",["A warehouse layer, such as BW/4HANA style modelling or a curated layer in a cloud data platform","A raw or object-store tier, such as a data lake service alongside the SAP landscape","Curated data products published with shared standards and contracts","A semantic and catalog layer with federation across SAP and non-SAP sources"]]
+];
+var BAR=[["Trust and consistency",[5,2,4,3]],["Flexibility for new data types",[2,5,4,4]],["Ease of getting started",[4,4,1,3]],["Team autonomy",[1,2,5,2]],["Live cross-system view",[2,1,3,5]]];
+function bars(k,n){var s='<span class="bars '+k+'" role="img" aria-label="'+n+' out of 5">';for(var i=1;i<=5;i++)s+='<i class="'+(i<=n?"on":"")+'"></i>';return s+'</span>';}
+(function(){
+ var h='<thead><tr><th>Dimension</th>'+P.map(function(p){return '<th class="h'+p.k+'">'+p.emoji+' '+p.name+'</th>';}).join("")+'</tr></thead><tbody>';
+ R.forEach(function(r){h+='<tr><td>'+r[0]+'</td>'+r[1].map(function(c){return '<td>'+esc(c)+'</td>';}).join("")+'</tr>';});
+ h+='<tr><td colspan="5" style="background:#eff8e4;font-weight:700">Indicative ratings (5 is strongest)</td></tr>';
+ BAR.forEach(function(b){h+='<tr><td>'+b[0]+'</td>'+P.map(function(p,i){return '<td>'+bars(p.k,b[1][i])+'</td>';}).join("")+'</tr>';});
+ document.getElementById("cmp").innerHTML=h+'</tbody>';
+})();
+
+/* 4 quest */
+var S=[
+ {dom:"HR",sector:"Energy (OmniVerse Energy)",sit:"The board wants one audited headcount and safety-certification compliance figure every month. Today HR, Payroll and Contractor teams each report a different number.",
+  opts:{W:[3,"Best fit. A governed warehouse agrees one definition of 'headcount', cleans and reconciles the sources and leaves an audit trail the board can trust."],
+        L:[0,"Raw dumps will not settle whose number is right. Good for exploration, poor as the audited source."],
+        M:[1,"Domain-owned products help long term, but today the issue is conflicting definitions that need one agreed, reconciled answer."],
+        F:[2,"Connecting the sources quickly helps, but a live federated view does not by itself reconcile and certify the number for audit."]},
+  note:"Many companies start with a warehouse for board-level numbers, then add the others for different needs."},
+ {dom:"Finance",sector:"Financials (OmniCapital)",sit:"The fraud team wants to train a model on five years of raw card transactions, device signals and call transcripts. Formats keep changing and nobody yet knows which fields matter.",
+  opts:{W:[1,"Forcing everything into a fixed model first would drop signals you have not discovered yet and slow the experiment."],
+        L:[3,"Best fit. Keep it raw and affordable at scale, explore, then curate what the model needs."],
+        M:[1,"Domain ownership is valuable, but the immediate need is bulk raw storage and experimentation."],
+        F:[1,"A fabric can find and connect the data, but model training needs the volume stored and processed in one place."]},
+  note:"Even in a lake, classify and protect sensitive fields early, or the lake becomes a swamp."},
+ {dom:"CRM",sector:"Consumer Discretionary",sit:"Marketing, Service and E-commerce each have strong data teams. 'Customer' means three different things, and the central data team has a six-month backlog of requests.",
+  opts:{W:[1,"A central warehouse brings consistency but keeps the bottleneck."],
+        L:[0,"More raw data will not fix definitions or ownership."],
+        M:[3,"Best fit. Each domain owns and publishes a data product, with shared definitions of 'customer', quality rules and security. The queue shrinks."],
+        F:[2,"Helps people find and connect data across teams, but it does not fix ownership or the backlog by itself."]},
+  note:"Mesh is mostly an operating-model change. It fails without shared standards and capable domain teams."},
+ {dom:"Procurement",sector:"Materials",sit:"After a merger, buyers need one supplier view across five ERP systems and three contract repositories in different countries. Data residency rules stop you copying data into one place, and the deadline is ten weeks.",
+  opts:{W:[1,"Centralising means copying data across borders, which the rules block, plus a long build."],
+        L:[0,"Same copying problem, and no business-ready view at the end."],
+        M:[2,"Strong long term, but re-organising ownership will not land in ten weeks."],
+        F:[3,"Best fit. A metadata-driven layer connects sources where they live, applies access and residency policy and gives one view without a mass copy."]},
+  note:"Fabric works best when metadata is good. Plan to invest in catalog and lineage quality."},
+ {dom:"Supply chain",sector:"Industrials",sit:"Plant managers need identical weekly KPIs (on-time-in-full, inventory turns) across 40 plants. Data scientists also want raw sensor streams to predict machine failures.",
+  opts:{W:[2,"Excellent for the KPIs, but it cannot flexibly hold raw sensor streams for the models."],
+        L:[2,"Excellent for sensors, but KPIs everyone trusts need curation and agreed definitions."],
+        M:[1,"Could work eventually, but neither need is mainly about ownership."],
+        F:[1,"Connecting is useful, but neither need is mainly about connection."],
+        H:[3,"Best fit. Land raw sensor and event data in the lake for data science, and publish curated, agreed KPIs into the warehouse. Each does what it is good at."]},
+  note:"Real architectures combine patterns. The skill is fit per need, not picking a winner."},
+ {dom:"Business transformation",sector:"Real Estate (OmniSpace)",sit:"The transformation office needs impact analysis ('what breaks if we retire this application?') across application inventory, process models, project plans and vendor contracts held in different tools, with no budget to rebuild any of them.",
+  opts:{W:[1,"A warehouse would copy and re-model tools that already work, spending budget you do not have."],
+        L:[0,"Piling files together does not create the relationships impact analysis needs."],
+        M:[1,"Helpful later, but it needs ownership changes and time the programme does not have."],
+        F:[3,"Best fit. Link the tools through shared metadata and relationships, so impact questions run across them without rebuilding anything."]},
+  note:"Impact analysis is a relationships problem. Metadata that links things is the key ingredient."}
+];
+var NAMES={W:"Data Warehouse",L:"Data Lake",M:"Data Mesh",F:"Data Fabric",H:"Lake feeding a Warehouse (use both)"};
+var SUB={W:"Clean first, then store",L:"Store raw, decide later",M:"Domains own data products",F:"Connect where data lives",H:"Raw in the lake, curated KPIs in the warehouse"};
+var qi=0,score=0,answered=false,log=[];
+function rank(s){return s>=16?"Star":s>=11?"Pro":"Starter";}
+function sb(){
+ document.getElementById("sRound").textContent=Math.min(qi+1,6);
+ document.getElementById("sScore").textContent=score;
+ document.getElementById("sBar").style.width=(score/18*100)+"%";
+ document.getElementById("sRank").innerHTML="Rank: <strong>"+rank(score)+"</strong>";
+ document.getElementById("sLog").innerHTML=log.map(function(l){return "<li>"+esc(l)+"</li>";}).join("");
+}
+function renderQ(){
+ var panel=document.getElementById("qPanel");
+ if(qi>=S.length){
+  var r=rank(score);
+  panel.innerHTML='<h3>Quest complete: you are a '+r+'</h3><p>You scored <strong>'+score+' / 18</strong>.</p><p>'+(r==="Star"?"You match paradigms to needs like an architect, including when to combine them.":r==="Pro"?"Solid judgement. Revisit the rounds where a combination or a metadata-led answer was better.":"A good start. Re-read the comparison table, then play again and look for what the situation really needs: trust, flexibility, ownership or connection.")+'</p><button id="again" class="on">Play again</button>';
+  document.getElementById("again").onclick=function(){qi=0;score=0;log=[];answered=false;sb();renderQ();};
+  sb();return;
+ }
+ var s=S[qi];answered=false;
+ var keys=Object.keys(s.opts);
+ panel.innerHTML='<div class="eyebrow">Round '+(qi+1)+' &middot; '+esc(s.dom)+' &middot; '+esc(s.sector)+'</div><div class="q">'+esc(s.sit)+'</div><div>Which approach fits best?</div><div class="opts" id="opts">'+
+  keys.map(function(k){return '<button class="opt" data-k="'+k+'">'+NAMES[k]+'<small>'+SUB[k]+'</small></button>';}).join("")+'</div><div id="fb"></div>';
+ Array.prototype.forEach.call(document.querySelectorAll("#opts .opt"),function(b){b.onclick=function(){pick(b.getAttribute("data-k"));};});
+ sb();
+}
+function pick(k){
+ if(answered)return;answered=true;
+ var s=S[qi],o=s.opts[k],pts=o[0];score+=pts;log.push(s.dom+": "+NAMES[k]+" (+"+pts+")");
+ var best="";Object.keys(s.opts).forEach(function(x){if(s.opts[x][0]===3)best=x;});
+ Array.prototype.forEach.call(document.querySelectorAll("#opts .opt"),function(b){var x=b.getAttribute("data-k");b.disabled=true;if(x===best)b.className+=" best";if(x===k)b.className+=" picked";});
+ var label=pts===3?"Best fit":pts===2?"Good fit":pts===1?"Weak fit":"Poor fit";
+ var html='<div class="fb"><strong>'+label+' (+'+pts+').</strong> '+esc(o[1])+(k!==best?'<br><br><strong>Best answer: '+NAMES[best]+'.</strong> '+esc(s.opts[best][1]):"")+'<br><br><em>'+esc(s.note)+'</em></div><p><button id="nx" class="on">'+(qi===S.length-1?"See my result":"Next round")+'</button></p>';
+ document.getElementById("fb").innerHTML=html;
+ document.getElementById("nx").onclick=function(){qi++;renderQ();};
+ sb();
+}
+renderQ();
+
+/* 5 bpmn */
+var LANES=[
+ {k:"W",name:"Data Warehouse",col:"#2d6cb5",tint:"#e6f0fb"},
+ {k:"L",name:"Data Lake",col:"#13817a",tint:"#e0f5f3"},
+ {k:"M",name:"Data Mesh",col:"#a86308",tint:"#fcf0dc"},
+ {k:"F",name:"Data Fabric",col:"#b83273",tint:"#fbe6f0"}
+];
+var N={
+ w0:{l:0,c:0,t:"start",s:"Question|asked",d:"Finance asks why margin dropped last quarter.",who:"Business user"},
+ w1:{l:0,c:1,t:"task",s:"Agree KPIs|and data model",d:"Definitions of margin, product and region are agreed once.",who:"Architect and business"},
+ w2:{l:0,c:2,t:"task",s:"Extract, clean|and conform (ETL)",d:"Data is pulled from source systems, fixed and standardised before it is stored.",who:"Central data team"},
+ w3:{l:0,c:3,t:"task",s:"Load into|warehouse",d:"Cleaned data lands in fixed tables designed for reporting.",who:"Central data team"},
+ w4:{l:0,c:4,t:"gate",s:"Quality|checks pass?",d:"Automated checks: totals reconcile, no duplicates, no missing keys.",who:"Data quality rules"},
+ w5:{l:0,c:5,t:"task",s:"Publish governed|report",d:"One dashboard, the same numbers for everyone.",who:"BI team"},
+ w6:{l:0,c:6,t:"end",s:"Trusted|answer",d:"The business gets a trusted, repeatable answer.",who:"Business user"},
+ l0:{l:1,c:0,t:"start",s:"Question|asked",d:"The same margin question arrives.",who:"Business user"},
+ l1:{l:1,c:1,t:"task",s:"Ingest everything|as it is",d:"Files, logs, documents and tables are copied in raw, with no clean-up first.",who:"Data engineers"},
+ l2:{l:1,c:2,t:"task",s:"Store in|raw zone",d:"Cheap, large storage keeps every format.",who:"Platform team"},
+ l3:{l:1,c:3,t:"gate",s:"Curated|already?",d:"Has someone already prepared this data for use?",who:"Catalog and zones"},
+ l4:{l:1,c:4,t:"task",o:-1,s:"Explore raw data|and ML",d:"No: a data scientist explores the raw files and tries models.",who:"Data scientist"},
+ l5:{l:1,c:4,t:"task",o:1,s:"Query curated|zone",d:"Yes: analysts query the prepared tables.",who:"Analyst"},
+ l7:{l:1,c:5,t:"task",s:"Share insight|or model",d:"Findings or a trained model are shared with the business.",who:"Data scientist or analyst"},
+ l6:{l:1,c:6,t:"end",s:"Insight|delivered",d:"The business gets an insight, possibly with more uncertainty.",who:"Business user"},
+ m0:{l:2,c:0,t:"start",s:"Question|asked",d:"The margin question arrives.",who:"Business user"},
+ m1:{l:2,c:1,t:"task",s:"Route to the|owning domain",d:"The question goes to the domain that owns the data, such as Sales Operations.",who:"Domain owner"},
+ m2:{l:2,c:2,t:"task",s:"Domain builds|data product",d:"The domain team packages its data with a clear contract and documentation.",who:"Domain team"},
+ m3:{l:2,c:3,t:"gate",s:"Meets shared|standards?",d:"Checks: quality, security, naming and interoperability rules.",who:"Federated governance"},
+ m4:{l:2,c:4,t:"task",s:"Publish to data|marketplace",d:"The product is listed so anyone can find it.",who:"Domain team"},
+ m5:{l:2,c:5,t:"task",s:"Consumer finds|and subscribes",d:"The finance analyst discovers the product and gets access.",who:"Consumer"},
+ m6:{l:2,c:6,t:"end",s:"Answer from|data product",d:"The answer comes straight from the domain's data product.",who:"Business user"},
+ f0:{l:3,c:0,t:"start",s:"Question|asked",d:"The margin question arrives.",who:"Business user"},
+ f1:{l:3,c:1,t:"task",s:"Ask through the|semantic layer",d:"The user asks in business terms, not system names.",who:"Business user"},
+ f2:{l:3,c:2,t:"task",s:"Catalog finds|the sources",d:"Metadata knows where the data lives, on-premises or in the cloud.",who:"Fabric layer"},
+ f3:{l:3,c:3,t:"gate",s:"Policy allows|access?",d:"Rules check who may see which data.",who:"Policy engine"},
+ fm:{l:3,c:4,t:"task",o:1.3,s:"Mask or request|approval",d:"No: sensitive fields are masked or approval is requested.",who:"Policy engine"},
+ f4:{l:3,c:4,t:"task",o:-0.0,s:"Connect to live|data (federate)",d:"The query reaches the data where it is, with no big copy.",who:"Fabric layer"},
+ f5:{l:3,c:5,t:"task",s:"Unified view|returned",d:"One joined-up result comes back to the user.",who:"Fabric layer"},
+ f6:{l:3,c:6,t:"end",s:"Answer,|no big copy",d:"The business gets a live answer without a mass copy of data.",who:"Business user"}
+};
+var E=[
+ ["w0","w1"],["w1","w2"],["w2","w3"],["w3","w4"],["w4","w5","Yes","h"],["w5","w6"],["w4","w2","No: fix and reload","loop",1],
+ ["l0","l1"],["l1","l2"],["l2","l3"],["l3","l4","No","ur"],["l3","l5","Yes","dr"],["l4","l7"],["l5","l7"],["l7","l6"],
+ ["m0","m1"],["m1","m2"],["m2","m3"],["m3","m4","Yes","h"],["m4","m5"],["m5","m6"],["m3","m2","No: fix the contract","loop",1],
+ ["f0","f1"],["f1","f2"],["f2","f3"],["f3","f4","Yes","h"],["f3","fm","No","dr",1],["fm","f4","","up",1],["f4","f5"],["f5","f6"]
+];
+var PATH={
+ yes:{W:["w0","w1","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l5","l7","l6"],M:["m0","m1","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","f4","f5","f6"]},
+ no:{W:["w0","w1","w2","w3","w4","w2","w3","w4","w5","w6"],L:["l0","l1","l2","l3","l4","l7","l6"],M:["m0","m1","m2","m3","m2","m3","m4","m5","m6"],F:["f0","f1","f2","f3","fm","f4","f5","f6"]}
+};
+var CX0=200,CXS=155,LH=160,LW=1240,TOP=8,NOFF=38;
+function px(id){return CX0+N[id].c*CXS;}
+function py(id){var n=N[id];return TOP+n.l*LH+LH/2-8+((n.o||0)*NOFF);}
+var NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+var svg=document.getElementById("bpmn");
+var edgeEls={},nodeEls={},toks={};
+function build(){
+ svg.setAttribute("viewBox","0 0 "+LW+" "+(TOP+LANES.length*LH+8));
+ var defs=el("defs",{},svg);
+ [["arr","#54764e"],["arrp","#b83273"],["arrg","#4c912f"]].forEach(function(m){
+  var mk=el("marker",{id:m[0],viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},defs);
+  el("path",{d:"M0,0 L10,5 L0,10 z",fill:m[1]},mk);
+ });
+ LANES.forEach(function(L,i){
+  var y=TOP+i*LH,g=el("g",{"class":"lane"},svg);
+  el("rect",{x:4,y:y,width:LW-8,height:LH-6,rx:10,fill:L.tint,stroke:L.col,"stroke-width":1.5,"fill-opacity":.55},g);
+  el("rect",{x:4,y:y,width:34,height:LH-6,rx:10,fill:L.col},g);
+  var t=el("text",{x:0,y:0,transform:"translate(26,"+(y+(LH-6)/2)+") rotate(-90)","text-anchor":"middle","font-size":13,"font-weight":700,fill:"#fff",style:"fill:#fff"},g,L.name);
+ });
+ E.forEach(function(e){
+  var a=e[0],b=e[1],lab=e[2],rt=e[3]||"h",rw=e[4];
+  var A=N[a],B=N[b],ax=px(a),ay=py(a),bx=px(b),by=py(b),ah=hw(a),bh=hw(b),d,lx,ly,anc="start";
+  if(rt==="h"){
+   var x1=ax+ah,x2=bx-bh;
+   if(Math.abs(ay-by)<1){d="M"+x1+","+ay+" H"+x2;lx=x1+8;ly=ay-8;}
+   else{var xm=(x1+x2)/2;d="M"+x1+","+ay+" H"+xm+" V"+by+" H"+x2;lx=x1+8;ly=ay-8;}
+  }else if(rt==="dr"){var y1=ay+vh(a);d="M"+ax+","+y1+" V"+by+" H"+(bx-bh);lx=ax+38;ly=by-6;}
+  else if(rt==="ur"){var y2=ay-vh(a);d="M"+ax+","+y2+" V"+by+" H"+(bx-bh);lx=ax+38;ly=by-6;}
+  else if(rt==="up"){d="M"+ax+","+(ay-vh(a))+" V"+(by+vh(b));lx=ax+6;ly=(ay+by)/2;}
+  else if(rt==="loop"){var y3=ay+vh(a),yb=TOP+A.l*LH+LH/2-8+56;d="M"+ax+","+y3+" V"+yb+" H"+bx+" V"+(by+vh(b));lx=(ax+bx)/2;ly=yb-6;anc="middle";}
+  var p=el("path",{d:d,"class":"edge"+(rw?" rework":""),"marker-end":"url(#"+(rw?"arrp":"arr")+")"},svg);
+  edgeEls[a+">"+b]=p;
+  if(lab){el("text",{x:lx,y:ly,"text-anchor":anc,"font-size":10.5,"font-weight":700,"class":"elabel",fill:rw?"#b83273":"#193d1f",style:rw?"fill:#b83273":""},svg,lab);}
+ });
+ Object.keys(N).forEach(function(id){
+  var n=N[id],x=px(id),y=py(id),L=LANES[n.l],g=el("g",{"class":"node","data-id":id},svg),lines=n.s.split("|");
+  if(n.t==="task"){
+   el("rect",{x:x-60,y:y-22,width:120,height:44,rx:9,fill:"#fff",stroke:L.col,"stroke-width":2},g);
+   lines.forEach(function(s,i){el("text",{x:x,y:y-3+i*13.5,"text-anchor":"middle","font-size":10.5,"font-weight":700},g,s);});
+  }else if(n.t==="gate"){
+   el("polygon",{points:x+","+(y-24)+" "+(x+24)+","+y+" "+x+","+(y+24)+" "+(x-24)+","+y,fill:"#fff6dc",stroke:"#a86308","stroke-width":2},g);
+   el("text",{x:x,y:y+4,"text-anchor":"middle","font-size":14,"font-weight":700},g,"X");
+   lines.forEach(function(s,i){el("text",{x:x,y:y-44+i*12.5,"text-anchor":"middle","font-size":10.5,"font-weight":700},g,s);});
+  }else{
+   el("circle",{cx:x,cy:y,r:15,fill:n.t==="start"?"#e8f8d2":"#fff",stroke:n.t==="start"?"#397a27":"#193d1f","stroke-width":n.t==="start"?2:4},g);
+   lines.forEach(function(s,i){el("text",{x:x,y:y+32+i*12.5,"text-anchor":"middle","font-size":10.5,"font-weight":700},g,s);});
+  }
+  nodeEls[id]=g;
+ });
+ LANES.forEach(function(L,i){
+  var s=PATH.yes[L.k][0],c=el("circle",{r:9,fill:L.col,stroke:"#fff","stroke-width":2.5,"class":"tok"},svg);
+  c.style.transform="translate("+px(s)+"px,"+(py(s)-0)+"px)";toks[L.k]=c;
+ });
+}
+function hw(id){var t=N[id].t;return t==="task"?60:t==="gate"?24:15;}
+function vh(id){var t=N[id].t;return t==="task"?22:t==="gate"?24:15;}
+build();
+var step=0,timer=null;
+function curPath(k){return (document.getElementById("bNo").checked?PATH.no:PATH.yes)[k];}
+function maxLen(){return Math.max.apply(null,LANES.map(function(L){return curPath(L.k).length;}));}
+function draw(){
+ Object.keys(nodeEls).forEach(function(id){nodeEls[id].setAttribute("class","node");});
+ Object.keys(edgeEls).forEach(function(k){edgeEls[k].setAttribute("class",edgeEls[k].getAttribute("class").replace(" visited",""));edgeEls[k].setAttribute("marker-end",edgeEls[k].getAttribute("marker-end").replace("arrg","arr"));});
+ var rows='<thead><tr><th>Lane</th><th>Current step</th><th>What happens</th><th>Who</th><th>Steps</th></tr></thead><tbody>';
+ LANES.forEach(function(L){
+  var path=curPath(L.k),i=Math.min(step,path.length-1),id=path[i];
+  for(var j=0;j<=i;j++){nodeEls[path[j]].setAttribute("class","node done");if(j>0){var e=edgeEls[path[j-1]+">"+path[j]];if(e){var cl=e.getAttribute("class");if(cl.indexOf("visited")<0)e.setAttribute("class",cl+" visited");}}}
+  nodeEls[id].setAttribute("class","node active");
+  toks[L.k].style.transform="translate("+px(id)+"px,"+py(id)+"px)";
+  var n=N[id];
+  rows+='<tr><td><span class="tag b'+L.k+'" style="padding:2px 9px;border-radius:99px;font-weight:700">'+L.name+'</span></td><td><strong>'+esc(n.s.replace("|"," "))+'</strong></td><td>'+esc(n.d)+'</td><td>'+esc(n.who)+'</td><td>'+(i+1)+' of '+path.length+'</td></tr>';
+ });
+ document.getElementById("bCap").innerHTML=rows+'</tbody>';
+ var done=step>=maxLen()-1;
+ document.getElementById("bStatus").textContent=done?"Finished: all four lanes delivered an answer":"Step "+(step+1)+" of "+maxLen();
+ document.getElementById("bStep").disabled=done;
+ if(done&&timer){clearInterval(timer);timer=null;document.getElementById("bPlay").innerHTML="&#9654; Play again";}
+}
+function adv(){if(step<maxLen()-1){step++;draw();}}
+document.getElementById("bStep").onclick=function(){if(timer){clearInterval(timer);timer=null;document.getElementById("bPlay").innerHTML="&#9654; Play";}adv();};
+document.getElementById("bPlay").onclick=function(){
+ if(timer){clearInterval(timer);timer=null;this.innerHTML="&#9654; Play";return;}
+ if(step>=maxLen()-1){step=0;draw();}
+ this.innerHTML="&#10074;&#10074; Pause";timer=setInterval(adv,1300);
+};
+function reset(){if(timer){clearInterval(timer);timer=null;}document.getElementById("bPlay").innerHTML="&#9654; Play";step=0;draw();}
+document.getElementById("bReset").onclick=reset;
+document.getElementById("bNo").onchange=reset;
+draw();
+})();
+</script>
+</body>
+</html>
